@@ -1,25 +1,27 @@
 /**
  * Service Worker PWA hors ligne — DÉCLIC (Estime de soi • Audio & Coaching)
- * Stratégie :
- * - App Shell & icônes : Cache First avec mise à jour en arrière-plan
- * - Données JSON (citations.json, crisis_numbers.json) : Network First avec repli Cache garanti hors ligne
+ * Stratégie fiable anti-désynchronisation (v4) :
+ * - Documents HTML, feuilles CSS, modules JS et données JSON : Network First (revalidation no-cache)
+ *   avec repli instantané sur le cache hors ligne. Garantit qu'HTML, CSS et JS sont toujours synchronisés.
+ * - Images & icônes statiques : Cache First avec rafraîchissement discret.
  */
 
-const CACHE_NAME = 'declic-pwa-v3';
+const CACHE_NAME = 'declic-pwa-v4';
+const ASSET_VERSION = '4';
 
 const APP_SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './logo-declic.jpg',
-  './css/styles.css',
-  './js/app.js',
-  './js/voice.js',
-  './js/speech-input.js',
-  './js/crisis-detector.js',
-  './js/matcher.js',
-  './js/breathing.js',
-  './js/storage.js',
+  `./css/styles.css?v=${ASSET_VERSION}`,
+  `./js/app.js?v=${ASSET_VERSION}`,
+  `./js/voice.js?v=${ASSET_VERSION}`,
+  `./js/speech-input.js?v=${ASSET_VERSION}`,
+  `./js/crisis-detector.js?v=${ASSET_VERSION}`,
+  `./js/matcher.js?v=${ASSET_VERSION}`,
+  `./js/breathing.js?v=${ASSET_VERSION}`,
+  `./js/storage.js?v=${ASSET_VERSION}`,
   './data/citations.json',
   './data/crisis_numbers.json',
   './icons/icon-192.png',
@@ -47,6 +49,19 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+function isCodeOrDocumentRequest(req, url) {
+  if (req.mode === 'navigate') return true;
+  const p = url.pathname;
+  return (
+    p.endsWith('/') ||
+    p.endsWith('.html') ||
+    p.endsWith('.css') ||
+    p.endsWith('.js') ||
+    p.endsWith('.json') ||
+    p.endsWith('.webmanifest')
+  );
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -54,10 +69,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Données vérifiées : privilégier la version en ligne fraîche, repli cache instantané hors ligne
-  if (url.pathname.endsWith('.json')) {
+  // HTML, CSS, JS, JSON : Network First pour garantir la cohérence absolue entre HTML/CSS/JS
+  if (isCodeOrDocumentRequest(req, url)) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
@@ -65,12 +80,19 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req))
+        .catch(async () => {
+          const exact = await caches.match(req);
+          if (exact) return exact;
+          if (req.mode === 'navigate') {
+            return (await caches.match('./index.html')) || (await caches.match('./'));
+          }
+          return Response.error();
+        })
     );
     return;
   }
 
-  // App Shell : Cache First + rafraîchissement discret en arrière-plan
+  // Icônes & médias statiques : Cache First avec mise à jour discrète
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)

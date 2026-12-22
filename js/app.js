@@ -13,15 +13,15 @@ import {
   AUTONOMY_CLOSING_PHRASE,
   buildFicheSpeechSegments,
   stripPauseMarkersForDisplay
-} from './voice.js';
-import { speechInput } from './speech-input.js';
-import { analyzeCrisisRisk, prioritizeCrisisNumbers } from './crisis-detector.js';
-import { matchFiches, findBestFiche } from './matcher.js';
+} from './voice.js?v=4';
+import { speechInput } from './speech-input.js?v=4';
+import { analyzeCrisisRisk, prioritizeCrisisNumbers } from './crisis-detector.js?v=4';
+import { matchFiches, findBestFiche } from './matcher.js?v=4';
 import {
   CardiacCoherenceTimer,
   URGENCE_SCRIPTS,
   DEFAULT_MIN_CYCLES
-} from './breathing.js';
+} from './breathing.js?v=4';
 import {
   loadSettings,
   saveSettings,
@@ -29,7 +29,7 @@ import {
   savePlan,
   deletePlan,
   getPlanCountdown
-} from './storage.js';
+} from './storage.js?v=4';
 
 const CANONICAL_SHARE_URL = 'https://thierrymarteau1973-afk.github.io/declic/';
 
@@ -336,12 +336,13 @@ function playUrgenceCard(cardKey) {
     return;
   }
   voiceEngine.unlockAudio();
-  highlightUrgenceCard(cardKey);
   // L'écoute vocale ne déplie JAMAIS le texte : l'écran reste épuré.
   voiceEngine.speak(script, {
     mode: 'urgence',
+    sectionId: cardKey,
     onEnd: () => highlightUrgenceCard(null)
   });
+  highlightUrgenceCard(cardKey);
 }
 
 function setUrgenceStep(stepNum, { autoSpeak = true } = {}) {
@@ -765,7 +766,6 @@ function playSingleFicheSection(sectionKey) {
   if (!text) return;
 
   // L'écoute d'une sous-partie ne déplie JAMAIS son texte.
-  highlightFicheSection(sectionKey);
   voiceEngine.speak(text, {
     mode: 'planification',
     sectionId: sectionKey,
@@ -774,6 +774,7 @@ function playSingleFicheSection(sectionKey) {
       if ($('fiche-caption-wrap')) $('fiche-caption-wrap').hidden = true;
     }
   });
+  highlightFicheSection(sectionKey);
 }
 
 function highlightFicheSection(sectionId) {
@@ -1286,6 +1287,9 @@ function bindEvents() {
     if (!speaking || !text) return;
     if (state.currentView === 'urgence') {
       $('urgence-live-caption').textContent = text;
+      if (sectionId === 'sophro' || sectionId === 'hypno') {
+        highlightUrgenceCard(sectionId);
+      }
     } else if (state.currentView === 'fiche') {
       $('fiche-live-caption').textContent = text;
       $('fiche-progress-badge').textContent = visualFallback
@@ -1311,7 +1315,18 @@ async function init() {
   updateHeaderVoiceSummary();
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let refreshed = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !refreshed) {
+        refreshed = true;
+        window.location.reload();
+      }
+    });
+    navigator.serviceWorker
+      .register('./sw.js', { updateViaCache: 'none' })
+      .then((reg) => reg.update().catch(() => {}))
+      .catch(() => {});
   }
 }
 

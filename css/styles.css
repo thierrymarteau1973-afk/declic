@@ -1211,14 +1211,14 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 8px 6px 12px;
-  min-height: 54px;
+  padding: 5px 8px 5px 12px;
+  min-height: 52px;
 }
 
 .subpart-trigger {
   flex: 1;
   min-width: 0;
-  min-height: 44px;
+  min-height: 42px;
   background: transparent;
   border: none;
   padding: 4px 2px;
@@ -1230,8 +1230,10 @@ button {
 }
 
 .subpart-icon {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  max-width: 20px;
   color: var(--accent-amber);
   flex-shrink: 0;
 }
@@ -1247,7 +1249,7 @@ button {
 }
 
 .subpart-name {
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 800;
   color: #ffffff;
   line-height: 1.2;
@@ -1271,8 +1273,8 @@ button {
 
 /* Double pictogramme ergonomique : Texte (📖) et Audio (🔊) */
 .action-picto-btn {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
   background: var(--bg-elevated);
   border: 2px solid var(--border-interactive);
@@ -1281,6 +1283,12 @@ button {
   align-items: center;
   justify-content: center;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.action-picto-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
 .action-picto-btn:hover {
