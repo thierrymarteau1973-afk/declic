@@ -5,7 +5,7 @@
  * - Données JSON (citations.json, crisis_numbers.json) : Network First avec repli Cache garanti hors ligne
  */
 
-const CACHE_NAME = 'declic-pwa-v1';
+const CACHE_NAME = 'declic-pwa-v2';
 
 const APP_SHELL_ASSETS = [
   './',

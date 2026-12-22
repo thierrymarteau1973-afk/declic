@@ -1,8 +1,8 @@
 /**
- * Orchestrateur principal de la PWA DÉCLIC — Estime de soi • Audio & Coaching
- * Relie les maquettes Google Stitch, le moteur vocal multi-couches, la dictée vocale,
- * le sas physiologique Urgence Stress, le protocole de détection critique hybride
- * et le suivi local jusqu'au Jour J.
+ * Orchestrateur principal de la PWA DÉCLIC — Estime de soi • Audio & Coaching (v2)
+ * Interface mobile zéro-balayage à 4 boutons carrés, partage discret natif / presse-papiers,
+ * moteur vocal fluide multi-couches, sas physiologique Urgence Stress, détection critique hybride
+ * et suivi local Jour J.
  */
 
 import {
@@ -30,6 +30,8 @@ import {
   getPlanCountdown
 } from './storage.js';
 
+const CANONICAL_SHARE_URL = 'https://thierrymarteau1973-afk.github.io/declic/';
+
 const CRISIS_SPOKEN_MESSAGE =
   "Tu n'es pas seul. [pause 1s] Ce que tu traverses compte vraiment. [pause 1s] Tu peux appeler tout de suite le 3114, gratuit et confidentiel, vingt-quatre heures sur vingt-quatre, ou l'un des numéros officiels affichés sur ton écran.";
 
@@ -51,9 +53,77 @@ const state = {
 };
 
 let breathTimer = null;
+let toastTimer = null;
 
-// Raccourci DOM
 const $ = (id) => document.getElementById(id);
+
+/* ==========================================================================
+   Toast discret & Partage de l'application (Web Share API + Repli copie)
+   ========================================================================== */
+function showToast(message, durationMs = 3200) {
+  const el = $('app-toast');
+  if (!el) return;
+  el.textContent = message;
+  el.hidden = false;
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.hidden = true;
+    toastTimer = null;
+  }, durationMs);
+}
+
+function getShareUrl() {
+  if (typeof window !== 'undefined' && /^https:$/i.test(window.location.protocol)) {
+    return `${window.location.origin}${window.location.pathname}`;
+  }
+  return CANONICAL_SHARE_URL;
+}
+
+async function shareApp() {
+  const url = getShareUrl();
+  const payload = {
+    title: 'DÉCLIC — Estime de soi • Audio & Coaching',
+    text: "Découvre DÉCLIC : une application gratuite, sombre et guidée à la voix pour apaiser le stress et renforcer son estime de soi.",
+    url
+  };
+
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try {
+      await navigator.share(payload);
+      showToast('Merci pour le partage de DÉCLIC.');
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+
+  // Repli propre : copie dans le presse-papiers
+  if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('Lien de DÉCLIC copié, prêt à partager.');
+      return;
+    } catch {
+      // Poursuit sur le repli manuel
+    }
+  }
+
+  // Ultime repli sans dépendance
+  try {
+    const tmp = document.createElement('textarea');
+    tmp.value = url;
+    tmp.setAttribute('readonly', '');
+    tmp.style.position = 'fixed';
+    tmp.style.opacity = '0';
+    document.body.appendChild(tmp);
+    tmp.select();
+    document.execCommand('copy');
+    document.body.removeChild(tmp);
+    showToast('Lien de DÉCLIC copié, prêt à partager.');
+  } catch {
+    showToast(`Lien à partager : ${url}`, 5000);
+  }
+}
 
 /* ==========================================================================
    Navigation & Gestion propre des ressources (Voix / Micro / Respiration)
@@ -79,17 +149,7 @@ function showView(viewName, { keepMedia = false } = {}) {
     if (el) el.hidden = v !== viewName;
   }
 
-  document.querySelectorAll('.nav-item-btn').forEach((btn) => {
-    const target = btn.dataset.nav;
-    const active =
-      target === viewName ||
-      (target === 'plan' && viewName === 'fiche') ||
-      (target === 'crisis' && viewName === 'soft-check');
-    btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-current', active ? 'page' : 'false');
-  });
-
-  if (viewName === 'home') renderHomeDday();
+  if (viewName === 'home') renderHomeStatusPill();
   if (viewName === 'plan') {
     renderSituationList();
     renderSavedPlans();
@@ -159,11 +219,11 @@ function handleUserSituationInput(rawText, feedbackEl = null) {
   // Parcours classique : orientation vers la Fiche Élan la plus proche
   const best = findBestFiche(query, state.fiches);
   if (best && best.fiche) {
+    if ($('home-text-input')) $('home-text-input').value = '';
     openFiche(best.fiche, { autoAnnounce: false });
     return;
   }
 
-  // Sinon bascule sur Planification avec la requête filtrée
   state.searchQuery = query;
   state.selectedCategory = 'Tout';
   $('plan-search-input').value = query;
@@ -175,35 +235,35 @@ function handleUserSituationInput(rawText, feedbackEl = null) {
 }
 
 /* ==========================================================================
-   Accueil & Suivi Jour J (Passerelle automatique vers URGENT • STOP STRESS)
+   Accueil : Pilule compacte Suivi Jour J (Passerelle auto Urgence Stress)
    ========================================================================== */
-function renderHomeDday() {
+function renderHomeStatusPill() {
   state.plans = loadPlans();
-  const card = $('home-dday-card');
-  if (!card) return;
+  const pill = $('home-status-pill');
+  const txt = $('home-status-text');
+  if (!pill || !txt) return;
 
   const upcoming = state.plans
     .map((p) => ({ plan: p, cd: getPlanCountdown(p.dateIso) }))
     .filter((item) => !item.cd.isPast);
 
   if (upcoming.length === 0) {
-    card.hidden = true;
+    pill.classList.remove('is-today');
+    txt.textContent = 'Estime de soi • Audio & Coaching';
+    pill.onclick = () => showView('plan');
     return;
   }
 
   const next = upcoming[0];
-  card.hidden = false;
-  card.classList.toggle('is-today', next.cd.isToday);
-  $('home-dday-badge').textContent = `Suivi Jour J • ${next.cd.label}`;
-  $('home-dday-title').textContent = next.plan.note || next.plan.titre;
+  const label = next.plan.note || next.plan.titre;
+  pill.classList.toggle('is-today', next.cd.isToday);
 
-  const actionBtn = $('home-dday-action');
   if (next.cd.isToday) {
-    actionBtn.textContent = '⚡ URGENT • STOP STRESS';
-    actionBtn.onclick = () => startUrgenceMode();
+    txt.textContent = `Jour J : ${label} — Lancer Urgence`;
+    pill.onclick = () => startUrgenceMode();
   } else {
-    actionBtn.textContent = 'Ouvrir ma fiche';
-    actionBtn.onclick = () => {
+    txt.textContent = `${next.cd.label} : ${label}`;
+    pill.onclick = () => {
       const targetFiche = state.fiches.find((f) => f.id === next.plan.ficheId) || state.fiches[0];
       if (targetFiche) openFiche(targetFiche);
     };
@@ -216,10 +276,10 @@ function renderHomeDday() {
 function startUrgenceMode() {
   showView('urgence');
   voiceEngine.requestWakeLock();
-  $('urgence-rate-badge').textContent = `Débit apaisant : ${state.settings.rateUrgence.toFixed(2)}×`;
+  $('urgence-rate-badge').textContent = `Débit : ${state.settings.rateUrgence.toFixed(2)}×`;
   $('btn-breath-sound').textContent = state.settings.soundEnabled
-    ? 'Repères sonores : Activés'
-    : 'Repères sonores : Coupés';
+    ? 'Sons : Activés'
+    : 'Sons : Coupés';
   setUrgenceStep(1, { autoSpeak: false });
 }
 
@@ -265,7 +325,7 @@ function resetBreathOrbUI() {
   $('breath-phase-text').textContent = 'Prêt à respirer';
   $('breath-countdown').textContent = '5 s';
   $('breath-cycle-text').textContent = `Cycle 1 / ${DEFAULT_MIN_CYCLES}`;
-  $('btn-breath-toggle').textContent = `▶ Démarrer (${DEFAULT_MIN_CYCLES} cycles)`;
+  $('btn-breath-toggle').textContent = `▶ Démarrer (${DEFAULT_MIN_CYCLES})`;
 }
 
 function startOrToggleBreathing() {
@@ -364,7 +424,7 @@ function renderSituationList() {
     btn.innerHTML = `
       <span class="situation-cat">${escapeHtml(fiche.categorie)}</span>
       <span class="situation-title">${escapeHtml(fiche.situation_titre)}</span>
-      <span class="situation-preview">${escapeHtml(stripPauseMarkersForDisplay(fiche.validation).slice(0, 118))}…</span>
+      <span class="situation-preview">${escapeHtml(stripPauseMarkersForDisplay(fiche.validation).slice(0, 114))}…</span>
     `;
     btn.addEventListener('click', () => openFiche(fiche));
     container.appendChild(btn);
@@ -390,7 +450,7 @@ function renderSavedPlans() {
     const info = document.createElement('div');
     info.innerHTML = `
       <span class="dday-badge" style="color:${cd.isToday ? '#ffe600' : '#fbbf24'};">${escapeHtml(cd.label)} • ${escapeHtml(p.dateIso)}</span>
-      <div style="font-weight:800;font-size:1.05rem;">${escapeHtml(p.note || p.titre)}</div>
+      <div style="font-weight:800;font-size:1.02rem;">${escapeHtml(p.note || p.titre)}</div>
     `;
 
     const actions = document.createElement('div');
@@ -425,7 +485,7 @@ function renderSavedPlans() {
     delBtn.addEventListener('click', () => {
       deletePlan(p.id);
       renderSavedPlans();
-      renderHomeDday();
+      renderHomeStatusPill();
     });
     actions.appendChild(delBtn);
 
@@ -436,7 +496,7 @@ function renderSavedPlans() {
 }
 
 /* ==========================================================================
-   Vue Fiche Élan (Stitch Screen 3)
+   Vue Fiche Élan
    ========================================================================== */
 function openFiche(fiche, { autoAnnounce = false } = {}) {
   state.activeFiche = fiche;
@@ -463,7 +523,6 @@ function openFiche(fiche, { autoAnnounce = false } = {}) {
 
   applyToneUI();
 
-  // Pré-remplir la date Jour J à aujourd'hui au minimum
   const todayIso = new Date().toISOString().slice(0, 10);
   $('dday-date').min = todayIso;
   if (!$('dday-date').value) $('dday-date').value = todayIso;
@@ -485,7 +544,6 @@ function applyToneUI() {
   $('btn-tone-sobre').classList.toggle('is-active', !isCinema);
   $('fiche-recul-wrap').hidden = !isCinema;
 
-  // Numérotation cohérente selon la présence ou non du recul culturel
   $('fiche-coaching-label').textContent = isCinema
     ? "4. Coaching d'estime de soi"
     : "3. Coaching d'estime de soi";
@@ -570,7 +628,7 @@ function renderCrisisNumbers(detectedCategory = null) {
     const actionLabel = isSms ? `Contacter par SMS : ${d.numero}` : `Appeler le ${d.numero}`;
 
     card.innerHTML = `
-      <h3 style="margin:0;font-size:1.18rem;font-weight:800;color:#ffffff;">${escapeHtml(d.nom_officiel)}</h3>
+      <h3 style="margin:0;font-size:1.12rem;font-weight:800;color:#ffffff;">${escapeHtml(d.nom_officiel)}</h3>
       <a href="${escapeHtml(d.tel_href)}" class="crisis-call-btn">${escapeHtml(actionLabel)}</a>
       <p class="crisis-meta" style="margin:0;"><strong>Situation :</strong> ${escapeHtml(d.public_situation)}</p>
       <p class="crisis-meta" style="margin:0;"><strong>Horaires :</strong> ${escapeHtml(d.horaires)} • <strong>Tarif :</strong> ${escapeHtml(d.gratuite)}</p>
@@ -585,11 +643,14 @@ function renderCrisisNumbers(detectedCategory = null) {
 }
 
 /* ==========================================================================
-   Dictée vocale (Accueil, Urgence Étape 4, Planification)
+   Dictée vocale (Accueil Tuile PARLER, Urgence Étape 4, Planification)
    ========================================================================== */
 function resetMicVisuals() {
+  $('btn-home-mic')?.classList.remove('is-listening');
+  if ($('home-mic-title')) $('home-mic-title').textContent = 'PARLER';
+  if ($('home-mic-label')) $('home-mic-label').textContent = 'Dictée vocale';
+
   [
-    ['btn-home-mic', 'home-mic-label', 'Parler maintenant'],
     ['btn-urgence-mic', 'urgence-mic-label', 'Parler au micro'],
     ['btn-plan-mic', 'plan-mic-label', 'Recherche vocale']
   ].forEach(([btnId, labelId, defaultTxt]) => {
@@ -598,7 +659,7 @@ function resetMicVisuals() {
   });
 }
 
-function bindMicButton(btnId, labelId, defaultLabel, inputId, feedbackId) {
+function bindMicButton(btnId, labelId, defaultLabel, inputId, feedbackId, { isHomeTile = false } = {}) {
   const btn = $(btnId);
   if (!btn) return;
   btn.addEventListener('click', () => {
@@ -616,7 +677,12 @@ function bindMicButton(btnId, labelId, defaultLabel, inputId, feedbackId) {
     speechInput.start({
       onStateChange: (listening) => {
         btn.classList.toggle('is-listening', listening);
-        if ($(labelId)) $(labelId).textContent = listening ? 'Écoute en cours… (appuyer pour arrêter)' : defaultLabel;
+        if (isHomeTile) {
+          if ($('home-mic-title')) $('home-mic-title').textContent = listening ? 'ÉCOUTE…' : 'PARLER';
+          if ($(labelId)) $(labelId).textContent = listening ? 'Appuyer pour stop' : defaultLabel;
+        } else if ($(labelId)) {
+          $(labelId).textContent = listening ? 'Écoute en cours… (arrêter)' : defaultLabel;
+        }
       },
       onInterim: (text) => {
         if (inputEl) inputEl.value = text;
@@ -709,10 +775,9 @@ function updateRoboticWarning() {
 function updateHeaderVoiceSummary() {
   const summary = voiceEngine.getActiveVoiceSummary();
   if ($('home-voice-summary')) $('home-voice-summary').textContent = summary;
-  const dot = $('header-voice-dot');
-  if (dot) {
-    dot.classList.toggle('is-muted', !state.settings.voiceEnabled);
-  }
+  [$('header-voice-dot'), $('footer-voice-dot')].forEach((dot) => {
+    if (dot) dot.classList.toggle('is-muted', !state.settings.voiceEnabled);
+  });
 }
 
 function syncVoiceModalUI() {
@@ -753,14 +818,15 @@ function escapeHtml(str) {
 }
 
 /* ==========================================================================
-   Initialisation complète et branchement des événements
+   Initialisation & Branchement des événements
    ========================================================================== */
 function bindEvents() {
-  // En-tête & navigation basse
+  // En-tête + Partage discret
   $('btn-brand-home').addEventListener('click', () => showView('home'));
+  $('btn-header-share').addEventListener('click', shareApp);
+  $('btn-footer-share').addEventListener('click', shareApp);
   $('btn-open-voice').addEventListener('click', openVoiceModal);
   $('btn-home-voice-settings').addEventListener('click', openVoiceModal);
-  $('btn-fiche-voice').addEventListener('click', openVoiceModal);
   $('btn-close-voice').addEventListener('click', closeVoiceModal);
   $('voice-modal').addEventListener('click', (e) => {
     if (e.target === $('voice-modal')) closeVoiceModal();
@@ -769,39 +835,25 @@ function bindEvents() {
     if (e.key === 'Escape' && !$('voice-modal').hidden) closeVoiceModal();
   });
 
-  $('btn-open-help').addEventListener('click', () => {
-    state.detectedCrisisCategory = null;
-    showView('crisis');
-  });
-  $('btn-urgence-help').addEventListener('click', () => {
-    state.detectedCrisisCategory = null;
-    showView('crisis');
-  });
-
-  document.querySelectorAll('.nav-item-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.nav;
-      if (target === 'urgence') startUrgenceMode();
-      else if (target === 'crisis') {
-        state.detectedCrisisCategory = null;
-        showView('crisis');
-      } else {
-        showView(target);
-      }
-    });
-  });
-
-  // Accueil
+  // 4 boutons carrés de l'Accueil + secours texte
   $('btn-home-urgence').addEventListener('click', () => startUrgenceMode());
   $('btn-home-plan').addEventListener('click', () => showView('plan'));
+  $('btn-home-help').addEventListener('click', () => {
+    state.detectedCrisisCategory = null;
+    showView('crisis');
+  });
   $('home-search-form').addEventListener('submit', (e) => {
     e.preventDefault();
     handleUserSituationInput($('home-text-input').value, $('home-mic-feedback'));
   });
-  bindMicButton('btn-home-mic', 'home-mic-label', 'Parler maintenant', 'home-text-input', 'home-mic-feedback');
+  bindMicButton('btn-home-mic', 'home-mic-label', 'Dictée vocale', 'home-text-input', 'home-mic-feedback', { isHomeTile: true });
 
   // Urgence Stress
   $('btn-urgence-back').addEventListener('click', () => showView('home'));
+  $('btn-urgence-help').addEventListener('click', () => {
+    state.detectedCrisisCategory = null;
+    showView('crisis');
+  });
   document.querySelectorAll('.urgence-step-btn').forEach((btn) => {
     btn.addEventListener('click', () => setUrgenceStep(Number(btn.dataset.step), { autoSpeak: true }));
   });
@@ -817,7 +869,7 @@ function bindEvents() {
   $('btn-breath-sound').addEventListener('click', () => {
     const next = !state.settings.soundEnabled;
     updateSetting({ soundEnabled: next });
-    $('btn-breath-sound').textContent = next ? 'Repères sonores : Activés' : 'Repères sonores : Coupés';
+    $('btn-breath-sound').textContent = next ? 'Sons : Activés' : 'Sons : Coupés';
   });
   $('btn-sophro-replay').addEventListener('click', () => voiceEngine.speak(URGENCE_SCRIPTS.sophrologieFlash, { mode: 'urgence' }));
   $('btn-sophro-next').addEventListener('click', () => setUrgenceStep(3, { autoSpeak: true }));
@@ -831,6 +883,7 @@ function bindEvents() {
 
   // Planification
   $('btn-plan-back').addEventListener('click', () => showView('home'));
+  $('btn-plan-urgence').addEventListener('click', () => startUrgenceMode());
   document.querySelectorAll('#category-filters .pill-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.selectedCategory = btn.dataset.cat;
@@ -857,6 +910,7 @@ function bindEvents() {
 
   // Fiche Élan
   $('btn-fiche-back').addEventListener('click', () => showView('plan'));
+  $('btn-fiche-home').addEventListener('click', () => showView('home'));
   $('btn-tone-cinema').addEventListener('click', () => {
     updateSetting({ tonePreference: 'recul_cinema' });
     applyToneUI();
@@ -900,10 +954,10 @@ function bindEvents() {
     $('dday-save-feedback').textContent = cd.isToday
       ? "Jour J enregistré pour aujourd'hui ! La passerelle URGENT • STOP STRESS est active sur ton accueil."
       : `Défi enregistré (${cd.label}). Le jour venu, la passerelle vers URGENT • STOP STRESS s'affichera automatiquement.`;
-    renderHomeDday();
+    renderHomeStatusPill();
   });
 
-  // Désamorçage doux (Niveau 2)
+  // Désamorçage doux (Niveau 2) & Numéros officiels
   $('btn-soft-need-help').addEventListener('click', () => {
     showView('crisis');
     voiceEngine.speak(CRISIS_SPOKEN_MESSAGE, { mode: 'crisis' });
@@ -928,28 +982,20 @@ function bindEvents() {
     updateSetting({ voiceProvider: provider, aiVoiceName: defaultStudio });
     syncVoiceModalUI();
   });
-  $('opt-piper-voice').addEventListener('change', (e) => {
-    updateSetting({ piperVoiceId: e.target.value });
-  });
+  $('opt-piper-voice').addEventListener('change', (e) => updateSetting({ piperVoiceId: e.target.value }));
   $('btn-download-piper').addEventListener('click', async () => {
     $('btn-download-piper').disabled = true;
     await voiceEngine.downloadPiperVoice(state.settings.piperVoiceId);
     $('btn-download-piper').disabled = false;
     updateHeaderVoiceSummary();
   });
-  $('opt-system-voice').addEventListener('change', (e) => {
-    updateSetting({ preferredVoiceURI: e.target.value });
-  });
-  $('opt-studio-voice').addEventListener('change', (e) => {
-    updateSetting({ aiVoiceName: e.target.value });
-  });
-  $('opt-studio-key').addEventListener('change', (e) => {
-    updateSetting({ aiApiKey: e.target.value.trim() });
-  });
+  $('opt-system-voice').addEventListener('change', (e) => updateSetting({ preferredVoiceURI: e.target.value }));
+  $('opt-studio-voice').addEventListener('change', (e) => updateSetting({ aiVoiceName: e.target.value }));
+  $('opt-studio-key').addEventListener('change', (e) => updateSetting({ aiApiKey: e.target.value.trim() }));
   $('opt-rate-urgence').addEventListener('input', (e) => {
     const val = Number(e.target.value);
     $('val-rate-urgence').textContent = `${val.toFixed(2)}×`;
-    $('urgence-rate-badge').textContent = `Débit apaisant : ${val.toFixed(2)}×`;
+    $('urgence-rate-badge').textContent = `Débit : ${val.toFixed(2)}×`;
     updateSetting({ rateUrgence: val });
   });
   $('opt-rate-plan').addEventListener('input', (e) => {
@@ -965,14 +1011,16 @@ function bindEvents() {
     );
   });
 
-  // Listeners temps réel du moteur vocal (sous-titres en direct & états boutons)
+  // Événements temps réel du moteur vocal
   voiceEngine.onVoicesUpdated(populateSystemVoicesSelect);
   voiceEngine.onPiperStatusChange((st) => {
     if ($('piper-status-text')) $('piper-status-text').textContent = st.message;
     updateHeaderVoiceSummary();
   });
   voiceEngine.onSpeakingChange(({ speaking, paused }) => {
-    $('header-voice-dot')?.classList.toggle('is-speaking', speaking && !paused);
+    [$('header-voice-dot'), $('footer-voice-dot')].forEach((dot) => {
+      dot?.classList.toggle('is-speaking', speaking && !paused);
+    });
     if ($('btn-fiche-pause')) {
       $('btn-fiche-pause').disabled = !speaking;
       $('btn-fiche-pause').textContent = paused ? '▶ Reprendre' : '⏸ Pause';
@@ -998,16 +1046,13 @@ async function init() {
   voiceEngine.configure(state.settings);
   bindEvents();
   await loadData();
-  renderHomeDday();
+  renderHomeStatusPill();
   renderSituationList();
   renderSavedPlans();
   updateHeaderVoiceSummary();
 
-  // Enregistrement du Service Worker hors ligne
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
-      // Silencieux en contexte file:// ou sandbox restreint
-    });
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 }
 
