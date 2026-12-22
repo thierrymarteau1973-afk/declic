@@ -1,0 +1,43 @@
+name: Veille hebdomadaire DÉCLIC (Sécurité & Qualité)
+
+on:
+  schedule:
+    # Chaque lundi à 07h00 UTC
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  veille-et-controle-qualite:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Contrôle qualité strict de citations.json
+        run: node scripts/validate_citations.mjs --strict
+
+      - name: Veille des numéros officiels (crisis_numbers.json)
+        run: node scripts/update_crisis_numbers.mjs
+
+      - name: Exécuter la suite de tests automatisés
+        run: node --test tests/*.test.mjs
+
+      - name: Enregistrer la mise à jour vérifiée si modifiée
+        run: |
+          if ! git diff --quiet data/crisis_numbers.json; then
+            git config user.name "declic-watch-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/crisis_numbers.json
+            git commit -m "chore(veille): mise à jour hebdomadaire des numéros officiels vérifiés"
+            git push
+          else
+            echo "Aucun changement sur data/crisis_numbers.json."
+          fi

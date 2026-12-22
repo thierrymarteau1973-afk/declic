@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="DÉCLIC — Estime de soi • Audio & Coaching : application PWA sombre à fort contraste, cohérence cardiaque Urgence Stress, accompagnement vocal fluide et suivi Jour J.">
+  <meta name="theme-color" content="#0A0B0F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DÉCLIC">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="DÉCLIC">
+  <meta property="og:title" content="DÉCLIC — Estime de soi • Audio & Coaching">
+  <meta property="og:description" content="Renforcer ton estime de soi face au stress : sas physiologique Urgence Stress, Fiches Élan guidées par une voix naturelle et suivi local Jour J.">
+  <meta property="og:image" content="./icons/icon-512.png">
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <title>DÉCLIC — Estime de soi • Audio & Coaching</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <!-- En-tête supérieur fixe -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <button type="button" id="btn-brand-home" class="brand-btn" aria-label="Retour à l'accueil DÉCLIC">
+        <img src="./logo-declic.jpg" alt="Logo DÉCLIC : spirale ascendante ambre, corail et violet" class="brand-logo" width="44" height="44">
+        <span class="brand-text">
+          <span class="brand-name">DÉCLIC</span>
+          <span class="brand-sub">Estime de soi • Audio</span>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <button type="button" id="btn-open-voice" class="header-pill-btn" aria-haspopup="dialog" aria-label="Réglages des voix et du débit">
+          <span id="header-voice-dot" class="voice-dot" aria-hidden="true"></span>
+          <span>Voix</span>
+        </button>
+        <button type="button" id="btn-open-help" class="header-pill-btn" aria-label="Numéros officiels d'écoute et d'urgence">
+          <span aria-hidden="true">?</span>
+          <span>Aide</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main" tabindex="-1">
+
+    <!-- ================================================================
+         VUE 1 : ACCUEIL & HUB VOCAL (Stitch Screen 1)
+         ================================================================ -->
+    <section id="view-home" class="view" aria-labelledby="home-heading">
+      <h1 id="home-heading" class="view-title">Prendre appui sur ta valeur, à ton rythme</h1>
+
+      <!-- Carte Suivi Jour J (affichée si au moins un défi planifié) -->
+      <div id="home-dday-card" class="card dday-banner" hidden>
+        <div>
+          <span id="home-dday-badge" class="dday-badge">Suivi Jour J</span>
+          <p id="home-dday-title" class="dday-title"></p>
+        </div>
+        <button type="button" id="home-dday-action" class="btn-dday-urgent">
+          URGENT • STOP STRESS
+        </button>
+      </div>
+
+      <!-- Bouton contractuel URGENT • STOP STRESS -->
+      <button type="button" id="btn-home-urgence" class="btn-urgent-hero">
+        <span>
+          <span class="btn-urgent-title">URGENT • STOP STRESS</span>
+          <span class="btn-urgent-sub">Redescendre la pression en 2 à 3 minutes, puis parler</span>
+        </span>
+        <svg class="btn-urgent-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+          <line x1="12" y1="3" x2="12" y2="21"></line>
+          <line x1="4.2" y1="7.5" x2="19.8" y2="16.5"></line>
+          <line x1="19.8" y1="7.5" x2="4.2" y2="16.5"></line>
+        </svg>
+      </button>
+
+      <!-- Bouton Mode PLANIFICATION -->
+      <button type="button" id="btn-home-plan" class="btn-plan-hero">
+        <span>
+          <span class="btn-plan-title">Mode PLANIFICATION</span>
+          <span class="btn-plan-sub">Préparer un défi à tête reposée et suivre ton Jour J</span>
+        </span>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;">
+          <rect x="3" y="4" width="18" height="17" rx="3"></rect>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+      </button>
+
+      <!-- Hub vocal direct + secours texte immédiat -->
+      <div class="card voice-hub-card">
+        <p class="voice-hub-label">Dis-moi en une phrase ce qui te préoccupe</p>
+        <button type="button" id="btn-home-mic" class="btn-mic">
+          <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+            <path d="M5 10a7 7 0 0 0 14 0"></path>
+            <line x1="12" y1="17" x2="12" y2="22"></line>
+            <line x1="8" y1="22" x2="16" y2="22"></line>
+          </svg>
+          <span id="home-mic-label">Parler maintenant</span>
+        </button>
+
+        <form id="home-search-form" class="text-input-row">
+          <label for="home-text-input" class="skip-link">Écrire ta situation en une phrase</label>
+          <input
+            type="text"
+            id="home-text-input"
+            class="text-input"
+            placeholder="Ou écris ici ce qui te stresse…"
+            autocomplete="off"
+          >
+          <button type="submit" class="btn-send-arrow" aria-label="Trouver l'accompagnement le plus proche">→</button>
+        </form>
+        <p id="home-mic-feedback" class="mic-feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- État rapide du moteur vocal actif -->
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;">
+        <div>
+          <span style="display:block;font-size:0.85rem;color:#fbbf24;font-weight:800;text-transform:uppercase;">Voix active</span>
+          <strong id="home-voice-summary" style="font-size:1rem;color:#ffffff;">Chargement des voix françaises…</strong>
+        </div>
+        <button type="button" id="btn-home-voice-settings" class="btn btn-sm">Choisir ma voix</button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VUE 2 : MODE URGENCE STRESS — SAS PHYSIOLOGIQUE (Stitch Screen 2)
+         ================================================================ -->
+    <section id="view-urgence" class="view" hidden aria-labelledby="urgence-heading">
+      <div class="view-topbar">
+        <button type="button" id="btn-urgence-back" class="btn btn-sm">← Retour</button>
+        <h1 id="urgence-heading" class="view-title" style="font-size:1.35rem;">URGENCE STRESS</h1>
+        <button type="button" id="btn-urgence-help" class="btn btn-sm">Aide</button>
+      </div>
+
+      <!-- Progression 4 étapes -->
+      <div class="urgence-steps" role="tablist" aria-label="Étapes du sas d'apaisement">
+        <button type="button" class="urgence-step-btn is-active" data-step="1" role="tab" aria-selected="true">1.<br>Respiration</button>
+        <button type="button" class="urgence-step-btn" data-step="2" role="tab" aria-selected="false">2.<br>Ancrage</button>
+        <button type="button" class="urgence-step-btn" data-step="3" role="tab" aria-selected="false">3.<br>Calme</button>
+        <button type="button" class="urgence-step-btn" data-step="4" role="tab" aria-selected="false">4.<br>Parole</button>
+      </div>
+
+      <!-- Étape 1 : Cohérence cardiaque 5s / 5s -->
+      <div id="urgence-panel-1" class="breath-stage">
+        <div class="breath-orb-wrap" aria-live="polite">
+          <div id="breath-orb-ring" class="breath-orb-ring">
+            <div class="breath-orb-inner"></div>
+          </div>
+          <div class="breath-orb-label">
+            <span id="breath-phase-text" class="breath-phase-text">Prêt à respirer</span>
+            <span id="breath-countdown" class="breath-countdown">5 s</span>
+            <span id="breath-cycle-text" class="breath-cycle-text">Cycle 1 / 6</span>
+          </div>
+        </div>
+
+        <div class="controls-grid-2">
+          <button type="button" id="btn-breath-toggle" class="btn btn-primary-amber">▶ Démarrer (6 cycles)</button>
+          <button type="button" id="btn-breath-add" class="btn">+ 3 cycles</button>
+          <button type="button" id="btn-breath-next" class="btn">Passer à Ancrage →</button>
+          <button type="button" id="btn-breath-sound" class="btn">Repères sonores : Activés</button>
+        </div>
+      </div>
+
+      <!-- Étape 2 : Sophrologie flash -->
+      <div id="urgence-panel-2" class="card guidance-script-card" hidden>
+        <h2 class="guidance-step-heading">2. Sophrologie flash — Ancrage du corps</h2>
+        <p id="sophro-text" class="guidance-body"></p>
+        <div class="controls-grid-2">
+          <button type="button" id="btn-sophro-replay" class="btn btn-primary-amber">▶ Réécouter</button>
+          <button type="button" id="btn-sophro-next" class="btn">Étape 3 : Calme →</button>
+        </div>
+      </div>
+
+      <!-- Étape 3 : Autohypnose douce -->
+      <div id="urgence-panel-3" class="card guidance-script-card" hidden>
+        <h2 class="guidance-step-heading">3. Autohypnose douce — Baisser le volume mental</h2>
+        <p id="hypno-text" class="guidance-body"></p>
+        <div class="controls-grid-2">
+          <button type="button" id="btn-hypno-replay" class="btn btn-primary-amber">▶ Réécouter</button>
+          <button type="button" id="btn-hypno-next" class="btn">Étape 4 : Parler →</button>
+        </div>
+      </div>
+
+      <!-- Étape 4 : Explication vocale libre -->
+      <div id="urgence-panel-4" class="card voice-hub-card" hidden>
+        <h2 class="guidance-step-heading">4. Explique librement ce qui te stresse</h2>
+        <p class="guidance-body">Une fois le calme revenu, dis-moi en une phrase simple ce qui pèse aujourd'hui : je t'oriente immédiatement vers la Fiche Élan la plus proche.</p>
+
+        <button type="button" id="btn-urgence-mic" class="btn-mic">
+          <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+            <path d="M5 10a7 7 0 0 0 14 0"></path>
+            <line x1="12" y1="17" x2="12" y2="22"></line>
+            <line x1="8" y1="22" x2="16" y2="22"></line>
+          </svg>
+          <span id="urgence-mic-label">Parler au micro</span>
+        </button>
+
+        <form id="urgence-search-form" class="text-input-row">
+          <label for="urgence-text-input" class="skip-link">Écrire ce qui te stresse</label>
+          <input
+            type="text"
+            id="urgence-text-input"
+            class="text-input"
+            placeholder="Ou écris en une phrase ta situation…"
+            autocomplete="off"
+          >
+          <button type="submit" class="btn-send-arrow" aria-label="Trouver ma fiche">→</button>
+        </form>
+        <p id="urgence-mic-feedback" class="mic-feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- Secours visuel en direct (toujours visible pendant Urgence Stress) -->
+      <div class="live-caption-box" role="status" aria-live="polite">
+        <div class="live-caption-header">
+          <span>Secours visuel en direct</span>
+          <span id="urgence-rate-badge">Débit apaisant : 0.84×</span>
+        </div>
+        <p id="urgence-live-caption" class="live-caption-text">
+          Appuie sur « Démarrer » pour lancer 6 cycles de cohérence cardiaque guidée (5 secondes d'inspiration, 5 secondes d'expiration).
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VUE 3 : MODE PLANIFICATION — FILTRES, DICTÉE & SUIVI JOUR J
+         ================================================================ -->
+    <section id="view-plan" class="view" hidden aria-labelledby="plan-heading">
+      <div class="view-topbar">
+        <button type="button" id="btn-plan-back" class="btn btn-sm">← Accueil</button>
+        <h1 id="plan-heading" class="view-title" style="font-size:1.35rem;">PLANIFICATION</h1>
+        <span style="width:68px;" aria-hidden="true"></span>
+      </div>
+
+      <!-- Recherche vocale ou texte -->
+      <div class="card voice-hub-card">
+        <p class="voice-hub-label">Dis-moi en une phrase ce qui te préoccupe</p>
+        <button type="button" id="btn-plan-mic" class="btn-mic">
+          <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+            <path d="M5 10a7 7 0 0 0 14 0"></path>
+            <line x1="12" y1="17" x2="12" y2="22"></line>
+            <line x1="8" y1="22" x2="16" y2="22"></line>
+          </svg>
+          <span id="plan-mic-label">Recherche vocale</span>
+        </button>
+
+        <form id="plan-search-form" class="text-input-row">
+          <label for="plan-search-input" class="skip-link">Rechercher une situation par mots-clés</label>
+          <input
+            type="text"
+            id="plan-search-input"
+            class="text-input"
+            placeholder="Ex. entretien, critique, erreur, actualité…"
+            autocomplete="off"
+          >
+          <button type="submit" class="btn-send-arrow" aria-label="Rechercher">→</button>
+        </form>
+        <p id="plan-mic-feedback" class="mic-feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- Filtres grandes familles -->
+      <div id="category-filters" class="filter-pills" role="group" aria-label="Filtrer par grande famille">
+        <button type="button" class="pill-btn is-active" data-cat="Tout">Tout</button>
+        <button type="button" class="pill-btn" data-cat="Travail &amp; enjeux">Travail &amp; enjeux</button>
+        <button type="button" class="pill-btn" data-cat="Regard des autres">Regard des autres</button>
+        <button type="button" class="pill-btn" data-cat="Droit à l'erreur">Droit à l'erreur</button>
+        <button type="button" class="pill-btn" data-cat="Actualité">Actualité</button>
+      </div>
+
+      <!-- Liste des Fiches Élan -->
+      <div id="situation-list" class="situation-list" aria-live="polite"></div>
+
+      <!-- Mes défis suivis jusqu'au Jour J -->
+      <div class="card">
+        <h2 style="margin:0 0 12px;font-size:1.2rem;font-weight:800;color:#fbbf24;">Mes défis suivis jusqu'au Jour J</h2>
+        <div id="saved-plans-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VUE 4 : FICHE ÉLAN (Stitch Screen 3)
+         ================================================================ -->
+    <section id="view-fiche" class="view" hidden aria-labelledby="fiche-title">
+      <div class="view-topbar">
+        <button type="button" id="btn-fiche-back" class="btn btn-sm">← Fiches</button>
+        <span id="fiche-cat-badge" class="situation-cat" style="text-align:center;"></span>
+        <button type="button" id="btn-fiche-voice" class="btn btn-sm">Voix</button>
+      </div>
+
+      <h1 id="fiche-title" class="view-title"></h1>
+      <p id="fiche-context-actu" class="fiche-context-chip" hidden></p>
+
+      <!-- Sélecteur de ton : Recul & cinéma vs Essentiel & sobre -->
+      <div class="tone-segmented" role="group" aria-label="Choisir le ton de la fiche">
+        <button type="button" id="btn-tone-cinema" class="tone-btn is-active" data-tone="recul_cinema">Recul &amp; cinéma</button>
+        <button type="button" id="btn-tone-sobre" class="tone-btn" data-tone="essentiel_sobre">Essentiel &amp; sobre</button>
+      </div>
+
+      <!-- Lecteur audio + Sous-titre en direct -->
+      <div class="card fiche-player-card">
+        <button type="button" id="btn-fiche-play" class="btn btn-primary-amber btn-full">▶ Lire la fiche complète</button>
+        <div class="controls-grid-2">
+          <button type="button" id="btn-fiche-pause" class="btn btn-sm" disabled>⏸ Pause</button>
+          <button type="button" id="btn-fiche-stop" class="btn btn-sm" disabled>■ Arrêter</button>
+        </div>
+
+        <div class="live-caption-box" role="status" aria-live="polite">
+          <div class="live-caption-header">
+            <span>Sous-titre en direct</span>
+            <span id="fiche-progress-badge">Prêt à l'écoute</span>
+          </div>
+          <p id="fiche-live-caption" class="live-caption-text">
+            Appuie sur « Lire la fiche complète » pour lancer le coaching vocal avec pauses apaisantes.
+          </p>
+        </div>
+      </div>
+
+      <!-- 6 blocs structurés -->
+      <article class="fiche-section" data-section="validation">
+        <div class="fiche-section-head">
+          <span class="fiche-section-label">1. Validation émotionnelle</span>
+          <button type="button" class="btn-play-section" data-play-section="validation">Écouter</button>
+        </div>
+        <p id="fiche-validation" class="fiche-section-text"></p>
+      </article>
+
+      <article class="fiche-section fiche-section-quote" data-section="citation">
+        <div class="fiche-section-head">
+          <span class="fiche-section-label">2. Citation vérifiée</span>
+          <button type="button" class="btn-play-section" data-play-section="citation">Écouter</button>
+        </div>
+        <blockquote id="fiche-citation" class="fiche-quote-text"></blockquote>
+        <p id="fiche-auteur" class="fiche-quote-author"></p>
+      </article>
+
+      <article id="fiche-recul-wrap" class="fiche-section" data-section="recul_culturel">
+        <div class="fiche-section-head">
+          <span class="fiche-section-label">3. Recul culturel — Cinéma &amp; musique</span>
+          <button type="button" class="btn-play-section" data-play-section="recul_culturel">Écouter</button>
+        </div>
+        <p id="fiche-recul" class="fiche-section-text"></p>
+      </article>
+
+      <article class="fiche-section" data-section="coaching">
+        <div class="fiche-section-head">
+          <span id="fiche-coaching-label" class="fiche-section-label">4. Coaching d'estime de soi</span>
+          <button type="button" class="btn-play-section" data-play-section="coaching">Écouter</button>
+        </div>
+        <p id="fiche-coaching" class="fiche-section-text"></p>
+      </article>
+
+      <article class="fiche-section fiche-section-impulsion" data-section="question_impulsion">
+        <div class="fiche-section-head">
+          <span id="fiche-impulsion-label" class="fiche-section-label">5. Question d'impulsion hors écran</span>
+          <button type="button" class="btn-play-section" data-play-section="question_impulsion">Écouter</button>
+        </div>
+        <p id="fiche-impulsion" class="fiche-section-text" style="font-weight:700;"></p>
+      </article>
+
+      <article class="fiche-section" data-section="cloture_autonomie">
+        <div class="fiche-section-head">
+          <span id="fiche-cloture-label" class="fiche-section-label">6. Cadre d'autonomie</span>
+        </div>
+        <p id="fiche-cloture" class="fiche-section-text" style="font-size:1.02rem;color:#e2e8f0;"></p>
+      </article>
+
+      <!-- Planifier mon Jour J -->
+      <div class="card">
+        <h2 style="margin:0 0 12px;font-size:1.2rem;font-weight:800;color:#ffffff;">Planifier mon Jour J</h2>
+        <form id="dday-form" class="plan-form">
+          <div>
+            <label for="dday-date" class="field-label">Date de ton échéance (enregistrée uniquement sur ton appareil)</label>
+            <input type="date" id="dday-date" class="text-input" style="width:100%;" required>
+          </div>
+          <div>
+            <label for="dday-note" class="field-label">Libellé court de ton défi (optionnel)</label>
+            <input type="text" id="dday-note" class="text-input" style="width:100%;" placeholder="Ex. Entretien mardi matin">
+          </div>
+          <button type="submit" class="btn btn-outline-amber btn-full">Enregistrer mon Jour J</button>
+          <p id="dday-save-feedback" class="mic-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VUE 5 : DÉSAMORÇAGE DOUX — NIVEAU 2 (Formulation ambiguë / implicite)
+         ================================================================ -->
+    <section id="view-soft-check" class="view" hidden aria-labelledby="soft-check-heading">
+      <div class="card card-crisis">
+        <h1 id="soft-check-heading" class="crisis-hero-title">Prenons un instant au calme ensemble</h1>
+        <p class="crisis-hero-body">
+          Ce que tu traverses semble lourd à porter aujourd'hui. Tu n'as pas à rester seul avec ce poids. Dis-moi simplement ce qui t'aiderait le plus en ce moment.
+        </p>
+      </div>
+
+      <button type="button" id="btn-soft-need-help" class="crisis-call-btn">
+        J'ai besoin de parler à quelqu'un tout de suite
+      </button>
+
+      <button type="button" id="btn-soft-stress-only" class="btn btn-full">
+        Je cherche juste un accompagnement sur mon stress
+      </button>
+    </section>
+
+    <!-- ================================================================
+         VUE 6 : NUMÉROS OFFICIELS D'ÉCOUTE & D'URGENCE (crisis_numbers.json)
+         ================================================================ -->
+    <section id="view-crisis" class="view" hidden aria-labelledby="crisis-heading">
+      <div class="view-topbar">
+        <button type="button" id="btn-crisis-back" class="btn btn-sm">← Accueil</button>
+        <h1 id="crisis-heading" class="view-title" style="font-size:1.3rem;">Écoute &amp; Numéros officiels</h1>
+        <span style="width:68px;" aria-hidden="true"></span>
+      </div>
+
+      <div class="card card-crisis">
+        <h2 class="crisis-hero-title">Tu n'es pas seul. Des professionnels bienveillants peuvent t'écouter maintenant.</h2>
+        <p id="crisis-calm-message" class="crisis-hero-body">
+          Si la pression ou la souffrance deviennent trop lourdes, parler de vive voix à un écoutant formé est un vrai geste de soin envers toi-même. Les appels ci-dessous sont officiels et confidentiels.
+        </p>
+        <p id="crisis-verified-date" class="crisis-meta" style="margin:12px 0 0;"></p>
+      </div>
+
+      <div id="crisis-numbers-list" style="display:flex;flex-direction:column;gap:14px;"></div>
+    </section>
+
+  </main>
+
+  <!-- Barre de navigation inférieure -->
+  <nav class="bottom-nav" aria-label="Navigation principale">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-item-btn is-active" data-nav="home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20h14V9.5"></path>
+        </svg>
+        <span>Accueil</span>
+      </button>
+      <button type="button" class="nav-item-btn is-urgent-nav" data-nav="urgence">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <line x1="12" y1="3" x2="12" y2="21"></line>
+          <line x1="4.2" y1="7.5" x2="19.8" y2="16.5"></line>
+          <line x1="19.8" y1="7.5" x2="4.2" y2="16.5"></line>
+        </svg>
+        <span>Urgence</span>
+      </button>
+      <button type="button" class="nav-item-btn" data-nav="plan">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="17" rx="3"></rect>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Planning</span>
+      </button>
+      <button type="button" class="nav-item-btn" data-nav="crisis">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M9.5 9.5a2.5 2.5 0 0 1 4.8.9c0 1.6-2.3 2.1-2.3 3.4"></path>
+          <circle cx="12" cy="17.2" r="0.8" fill="currentColor"></circle>
+        </svg>
+        <span>Aide</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================================================================
+       MODALE RÉGLAGES VOIX (Voix fluides & naturelles + débits par mode)
+       ================================================================ -->
+  <div id="voice-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="voice-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="voice-modal-title" class="modal-title">Réglages Voix &amp; Fluidité</h2>
+        <button type="button" id="btn-close-voice" class="btn btn-sm" aria-label="Fermer les réglages voix">Fermer ✕</button>
+      </div>
+
+      <label class="toggle-row">
+        <span><strong>Synthèse vocale activée</strong><br><small style="color:#cbd5e1;">Si coupée, le secours visuel rythmé prend automatiquement le relais.</small></span>
+        <input type="checkbox" id="opt-voice-enabled" class="toggle-checkbox" checked>
+      </label>
+
+      <label class="toggle-row">
+        <span><strong>Repères harmoniques de respiration</strong><br><small style="color:#cbd5e1;">Sons doux d'inspiration et d'expiration pendant Urgence Stress.</small></span>
+        <input type="checkbox" id="opt-sound-enabled" class="toggle-checkbox" checked>
+      </label>
+
+      <div>
+        <label for="opt-provider" class="field-label">Moteur vocal (priorité à la fluidité naturelle)</label>
+        <select id="opt-provider" class="select-control">
+          <option value="piper">Voix Neurale Piper — Gratuite, fluide &amp; hors ligne (Recommandé)</option>
+          <option value="system">Voix française installée sur cet appareil (Web Speech API)</option>
+          <option value="gemini">Voix IA Studio — Google Gemini TTS (clé personnelle locale)</option>
+          <option value="openai">Voix IA Studio — OpenAI gpt-4o-mini-tts (clé personnelle locale)</option>
+          <option value="elevenlabs">Voix IA Studio — ElevenLabs Multilingual (clé personnelle locale)</option>
+        </select>
+      </div>
+
+      <!-- Bloc Piper Neurale hors ligne -->
+      <div id="box-piper-options" style="display:flex;flex-direction:column;gap:10px;">
+        <div>
+          <label for="opt-piper-voice" class="field-label">Choix de la voix neurale française (Piper)</label>
+          <select id="opt-piper-voice" class="select-control"></select>
+        </div>
+        <button type="button" id="btn-download-piper" class="btn btn-outline-amber btn-sm">
+          Télécharger cette voix neurale (100 % hors ligne)
+        </button>
+        <p id="piper-status-text" style="margin:0;font-size:0.92rem;color:#e2e8f0;"></p>
+      </div>
+
+      <!-- Bloc Voix Système (toujours accessible comme choix ou secours) -->
+      <div id="box-system-options" style="display:flex;flex-direction:column;gap:8px;">
+        <label for="opt-system-voice" class="field-label">Voix française de l'appareil (classées par naturel)</label>
+        <select id="opt-system-voice" class="select-control"></select>
+        <div id="robotic-voice-warning" class="notice-box" hidden>
+          La voix système sélectionnée est une ancienne voix synthétique. Pour une voix fluide et naturelle, télécharge gratuitement la voix neurale <strong>Piper Siwis</strong> ci-dessus ou utilise Microsoft Edge / Safari avec une voix « Natural » ou « Améliorée ».
+        </div>
+      </div>
+
+      <!-- Bloc Option Studio IA -->
+      <div id="box-studio-options" hidden style="display:flex;flex-direction:column;gap:10px;">
+        <div>
+          <label for="opt-studio-voice" class="field-label">Voix IA Studio</label>
+          <select id="opt-studio-voice" class="select-control"></select>
+        </div>
+        <div>
+          <label for="opt-studio-key" class="field-label">Clé API personnelle (stockée uniquement sur cet appareil)</label>
+          <input type="password" id="opt-studio-key" class="text-input" style="width:100%;" placeholder="Colle ta clé API ici…" autocomplete="off">
+        </div>
+      </div>
+
+      <!-- Débits distincts par mode -->
+      <div class="range-row">
+        <div class="range-head">
+          <label for="opt-rate-urgence">Débit Mode URGENCE STRESS</label>
+          <span id="val-rate-urgence" class="range-value">0.84×</span>
+        </div>
+        <input type="range" id="opt-rate-urgence" min="0.76" max="0.96" step="0.01" value="0.84">
+        <small style="color:#cbd5e1;">Plage apaisante recommandée : 0.82× à 0.85×</small>
+      </div>
+
+      <div class="range-row">
+        <div class="range-head">
+          <label for="opt-rate-plan">Débit Mode PLANIFICATION</label>
+          <span id="val-rate-plan" class="range-value">0.94×</span>
+        </div>
+        <input type="range" id="opt-rate-plan" min="0.82" max="1.08" step="0.01" value="0.94">
+        <small style="color:#cbd5e1;">Plage posée recommandée : 0.92× à 0.95×</small>
+      </div>
+
+      <button type="button" id="btn-test-voice" class="btn btn-primary-amber btn-full">
+        ▶ Écouter un aperçu vocal
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
