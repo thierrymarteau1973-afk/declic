@@ -981,26 +981,33 @@ button {
 }
 
 /* ==========================================================================
-   VUE 3 & 4 : MODE PLANIFICATION & FICHE ÉLAN
+   VUE 3 & 4 : MODE PLANIFICATION & FICHE ÉLAN ERGONOMIQUE (SOUS-PARTIES REPLIABLES)
    ========================================================================== */
+.compact-toolbar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+}
+
 .filter-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .pill-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
-  padding: 7px 14px;
+  min-height: 40px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
   background: var(--bg-surface);
   border: 2px solid var(--border-interactive);
   color: var(--text-primary);
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
 }
 
 .pill-btn:hover {
@@ -1015,52 +1022,26 @@ button {
   font-weight: 800;
 }
 
-.tone-segmented {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.tone-btn {
-  min-height: 48px;
-  padding: 8px 12px;
-  border-radius: 14px;
-  background: var(--bg-surface);
-  border: 2px solid var(--border-card);
-  color: var(--text-secondary);
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-
-.tone-btn:hover {
-  border-color: var(--border-hover);
-  color: #ffffff;
-}
-
-.tone-btn.is-active {
-  border-color: var(--accent-amber);
-  background: var(--bg-elevated);
-  color: #ffffff;
-  box-shadow: inset 0 0 0 1px var(--accent-amber);
-}
-
+/* Liste compacte des situations (1 ligne claire par fiche, zéro pavé) */
 .situation-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .situation-card-btn {
   width: 100%;
-  padding: 16px 18px;
-  border-radius: 18px;
+  min-height: 58px;
+  padding: 12px 15px;
+  border-radius: 16px;
   background: var(--bg-surface);
-  border: 2px solid var(--border-interactive);
+  border: 2px solid var(--border-card);
   color: var(--text-primary);
   text-align: left;
   display: flex;
-  flex-direction: column;
-  gap: 5px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -1069,8 +1050,15 @@ button {
   border-color: var(--accent-amber);
 }
 
+.situation-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .situation-cat {
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 800;
   color: #fbbf24;
   text-transform: uppercase;
@@ -1078,70 +1066,256 @@ button {
 }
 
 .situation-title {
-  font-size: 1.1rem;
-  font-weight: 800;
+  font-size: 1rem;
+  font-weight: 700;
   color: var(--text-primary);
+  line-height: 1.3;
 }
 
-.situation-preview {
-  font-size: 0.92rem;
+.situation-arrow {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* Barre double mode Environnement (Audio / Lecture) + Ton (Cinéma / Sobre) */
+.mode-bar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.segmented-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-card);
+}
+
+.seg-btn {
+  min-height: 40px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1.5px solid transparent;
   color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
 }
 
-.fiche-player-card {
+.seg-btn:hover {
+  color: #ffffff;
+  background: var(--bg-elevated);
+}
+
+.seg-btn.is-active {
+  background: var(--bg-elevated);
+  border-color: var(--accent-amber);
+  color: #ffffff;
+}
+
+/* Barre lecteur audio compacte en haut de Fiche Élan */
+.fiche-player-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fiche-player-bar .btn-primary-amber {
+  flex: 1;
+  min-height: 46px;
+  padding: 8px 14px;
+  font-size: 0.98rem;
+}
+
+.btn-square-ctrl {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-interactive);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-square-ctrl:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: #ffffff;
+}
+
+.btn-square-ctrl:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Sous-titre compact (n'apparaît que pendant une lecture active ou mode secours) */
+.live-caption-compact {
+  background: #0d1018;
+  border: 2px solid var(--accent-amber);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+
+.live-caption-compact .live-caption-text {
+  font-size: 0.98rem;
+}
+
+/* ==========================================================================
+   Cartes repliables à double pictogramme : [ 📖 Texte ] et [ 🔊 Audio ]
+   ========================================================================== */
+.subpart-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
-.fiche-section {
+.subpart-card {
   background: var(--bg-surface);
   border: 2px solid var(--border-card);
-  border-radius: 18px;
-  padding: 16px 18px;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
-.fiche-section.is-reading {
+.subpart-card.is-open {
+  border-color: var(--border-interactive);
+}
+
+.subpart-card.is-reading {
   border-color: var(--accent-amber);
-  background: #1a1f2e;
-  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.28);
+  background: #171c2a;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.24);
 }
 
-.fiche-section-quote {
-  border-left: 6px solid var(--accent-amber);
+.subpart-card-accent {
+  border-left: 5px solid var(--accent-amber);
 }
 
-.fiche-section-impulsion {
-  border-color: var(--accent-amber);
-  background: #171b28;
+.subpart-card-subtle {
+  border-color: #334155;
+  background: #10131c;
 }
 
-.fiche-section-head {
+.subpart-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  min-height: 54px;
 }
 
-.fiche-section-label {
-  font-size: 0.92rem;
+.subpart-trigger {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  padding: 4px 2px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.subpart-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--accent-amber);
+  flex-shrink: 0;
+}
+
+.subpart-card-subtle .subpart-icon {
+  color: var(--text-muted);
+}
+
+.subpart-titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.subpart-name {
+  font-size: 1rem;
   font-weight: 800;
-  color: #fbbf24;
-  letter-spacing: 0.02em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.subpart-hint {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subpart-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Double pictogramme ergonomique : Texte (📖) et Audio (🔊) */
+.action-picto-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-interactive);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.action-picto-btn:hover {
+  background: var(--bg-hover);
+  border-color: #ffffff;
+}
+
+.action-picto-btn.is-active-text {
+  background: #1e293b;
+  border-color: var(--accent-amber);
+  color: #fde68a;
+}
+
+.action-picto-btn.is-active-audio {
+  background: var(--accent-amber);
+  border-color: #ffffff;
+  color: #0a0b0f;
+}
+
+.subpart-body {
+  padding: 12px 16px 16px;
+  border-top: 1.5px solid #2b3347;
+  background: #0f131d;
 }
 
 .fiche-section-text {
   margin: 0;
-  font-size: 1.1rem;
-  line-height: 1.62;
+  font-size: 1.06rem;
+  line-height: 1.6;
   color: var(--text-primary);
 }
 
 .fiche-quote-text {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   line-height: 1.48;
   font-weight: 800;
   color: var(--text-primary);
@@ -1149,53 +1323,38 @@ button {
 
 .fiche-quote-author {
   margin: 8px 0 0;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--text-secondary);
 }
 
 .fiche-context-chip {
   margin: 0;
-  padding: 10px 14px;
+  padding: 8px 12px;
   border-radius: 12px;
   background: var(--bg-elevated);
-  border: 2px solid var(--border-card);
-  font-size: 0.94rem;
+  border: 1.5px solid var(--border-card);
+  font-size: 0.88rem;
   color: var(--text-secondary);
-}
-
-.btn-play-section {
-  min-height: 36px;
-  padding: 4px 12px;
-  border-radius: 10px;
-  background: var(--bg-elevated);
-  border: 2px solid var(--border-card);
-  color: var(--text-primary);
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.btn-play-section:hover {
-  border-color: var(--accent-amber);
 }
 
 .plan-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .field-label {
   display: block;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--text-secondary);
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .dday-badge {
   display: inline-block;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1208,7 +1367,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 12px 14px;
+  padding: 10px 12px;
   border-radius: 14px;
   background: var(--bg-elevated);
   border: 2px solid var(--border-card);
@@ -1220,47 +1379,54 @@ button {
 }
 
 /* ==========================================================================
-   Protocole Critique Hybride — Niveau 2 & Numéros Officiels
+   Protocole Critique Hybride — Niveau 2 & Numéros Officiels (détails repliables)
    ========================================================================== */
 .crisis-hero-title {
-  margin: 0 0 8px;
-  font-size: 1.32rem;
+  margin: 0 0 6px;
+  font-size: 1.24rem;
   font-weight: 800;
   color: #ffffff;
 }
 
 .crisis-hero-body {
   margin: 0;
-  font-size: 1.06rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.55;
   color: var(--text-secondary);
 }
 
 .crisis-number-card {
   background: var(--crisis-surface);
   border: 2px solid var(--crisis-border);
-  border-radius: 18px;
-  padding: 16px 18px;
+  border-radius: 16px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+}
+
+.crisis-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .crisis-call-btn {
-  width: 100%;
-  min-height: 56px;
-  padding: 12px 16px;
-  border-radius: 14px;
+  flex: 1;
+  min-height: 50px;
+  padding: 10px 14px;
+  border-radius: 13px;
   background: #1d4ed8;
   border: 2px solid #93c5fd;
   color: #ffffff;
-  font-size: 1.15rem;
+  font-size: 1.06rem;
   font-weight: 800;
   text-decoration: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .crisis-call-btn:hover {
@@ -1268,10 +1434,18 @@ button {
   border-color: #ffffff;
 }
 
+.crisis-details-panel {
+  padding-top: 8px;
+  border-top: 1.5px solid #2b4466;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .crisis-meta {
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .crisis-meta a {

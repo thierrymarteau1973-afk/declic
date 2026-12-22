@@ -214,30 +214,64 @@
         </div>
       </div>
 
-      <!-- Étape 2 : Sophrologie flash -->
-      <div id="urgence-panel-2" class="card guidance-script-card" hidden>
-        <h2 class="guidance-step-heading">2. Sophrologie flash — Ancrage du corps</h2>
-        <p id="sophro-text" class="guidance-body"></p>
-        <div class="controls-grid-2">
-          <button type="button" id="btn-sophro-replay" class="btn btn-primary-amber btn-sm">▶ Réécouter</button>
-          <button type="button" id="btn-sophro-next" class="btn btn-sm">3. Calme →</button>
+      <!-- Étape 2 : Sophrologie flash (texte masqué par défaut, double picto Texte / Audio) -->
+      <div id="urgence-panel-2" class="subpart-list" hidden>
+        <div class="subpart-card subpart-card-accent" data-urgence-card="sophro">
+          <div class="subpart-row">
+            <button type="button" class="subpart-trigger" id="btn-sophro-title">
+              <svg class="subpart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="5" r="2.5"></circle><path d="M7 20l2-7 3 2 3-2 2 7"></path><path d="M6 11h12"></path></svg>
+              <span class="subpart-titles">
+                <span class="subpart-name">Ancrage du corps</span>
+                <span class="subpart-hint">Pieds au sol, mâchoire, épaules</span>
+              </span>
+            </button>
+            <div class="subpart-actions">
+              <button type="button" id="btn-sophro-toggle-text" class="action-picto-btn" aria-expanded="false" aria-controls="sophro-body" aria-label="Lire le texte Ancrage du corps" title="Afficher le texte">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"></path><line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+              </button>
+              <button type="button" id="btn-sophro-replay" class="action-picto-btn" aria-label="Écouter Ancrage du corps" title="Écouter la voix">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div id="sophro-body" class="subpart-body" hidden>
+            <p id="sophro-text" class="fiche-section-text"></p>
+          </div>
         </div>
+        <button type="button" id="btn-sophro-next" class="btn btn-primary-amber btn-full">Étape 3 : Baisser le volume mental →</button>
       </div>
 
-      <!-- Étape 3 : Autohypnose douce -->
-      <div id="urgence-panel-3" class="card guidance-script-card" hidden>
-        <h2 class="guidance-step-heading">3. Autohypnose douce — Volume mental</h2>
-        <p id="hypno-text" class="guidance-body"></p>
-        <div class="controls-grid-2">
-          <button type="button" id="btn-hypno-replay" class="btn btn-primary-amber btn-sm">▶ Réécouter</button>
-          <button type="button" id="btn-hypno-next" class="btn btn-sm">4. Parler →</button>
+      <!-- Étape 3 : Autohypnose douce (texte masqué par défaut, double picto Texte / Audio) -->
+      <div id="urgence-panel-3" class="subpart-list" hidden>
+        <div class="subpart-card subpart-card-accent" data-urgence-card="hypno">
+          <div class="subpart-row">
+            <button type="button" class="subpart-trigger" id="btn-hypno-title">
+              <svg class="subpart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01M15 9h.01"></path></svg>
+              <span class="subpart-titles">
+                <span class="subpart-name">Volume mental apaisé</span>
+                <span class="subpart-hint">Autohypnose douce en 40 s</span>
+              </span>
+            </button>
+            <div class="subpart-actions">
+              <button type="button" id="btn-hypno-toggle-text" class="action-picto-btn" aria-expanded="false" aria-controls="hypno-body" aria-label="Lire le texte Volume mental" title="Afficher le texte">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"></path><line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+              </button>
+              <button type="button" id="btn-hypno-replay" class="action-picto-btn" aria-label="Écouter Volume mental" title="Écouter la voix">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div id="hypno-body" class="subpart-body" hidden>
+            <p id="hypno-text" class="fiche-section-text"></p>
+          </div>
         </div>
+        <button type="button" id="btn-hypno-next" class="btn btn-primary-amber btn-full">Étape 4 : Expliquer à la voix →</button>
       </div>
 
       <!-- Étape 4 : Explication vocale libre -->
       <div id="urgence-panel-4" class="card voice-hub-card" hidden>
         <h2 class="guidance-step-heading">4. Explique librement ce qui te stresse</h2>
-        <p class="guidance-body">Une fois le calme revenu, dis-moi en une phrase ce qui pèse aujourd'hui pour ouvrir la Fiche Élan la plus proche.</p>
+        <p class="guidance-body" style="font-size:0.98rem;">Dis-moi en une phrase ce qui pèse aujourd'hui pour ouvrir la Fiche Élan la plus proche.</p>
 
         <button type="button" id="btn-urgence-mic" class="btn-mic">
           <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -276,175 +310,318 @@
     </section>
 
     <!-- ================================================================
-         VUE 3 : MODE PLANIFICATION — FILTRES, DICTÉE & SUIVI JOUR J
+         VUE 3 : MODE PLANIFICATION — ALLÉGÉ & COMPACT
          ================================================================ -->
     <section id="view-plan" class="view" hidden aria-labelledby="plan-heading">
       <div class="view-topbar">
         <button type="button" id="btn-plan-back" class="btn btn-sm">← Accueil</button>
-        <h1 id="plan-heading" class="view-title" style="font-size:1.25rem;">PLANIFICATION</h1>
+        <h1 id="plan-heading" class="view-title" style="font-size:1.2rem;">PLANIFICATION</h1>
         <button type="button" id="btn-plan-urgence" class="btn-dday-urgent" style="min-height:40px;padding:6px 10px;font-size:0.82rem;">URGENCE</button>
       </div>
 
-      <!-- Recherche vocale ou texte -->
-      <div class="card voice-hub-card">
-        <p class="voice-hub-label">Dis-moi en une phrase ce qui te préoccupe</p>
-        <button type="button" id="btn-plan-mic" class="btn-mic">
-          <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <rect x="9" y="2" width="6" height="12" rx="3"></rect>
-            <path d="M5 10a7 7 0 0 0 14 0"></path>
-            <line x1="12" y1="17" x2="12" y2="22"></line>
-            <line x1="8" y1="22" x2="16" y2="22"></line>
-          </svg>
-          <span id="plan-mic-label">Recherche vocale</span>
-        </button>
-
-        <form id="plan-search-form" class="text-input-row">
+      <!-- Recherche compacte (micro + saisie sur une ligne) -->
+      <div class="card compact-toolbar-card">
+        <form id="plan-search-form" class="compact-search-form" style="padding-left:6px;">
+          <button type="button" id="btn-plan-mic" class="compact-send-btn" style="border-color:var(--accent-violet);color:var(--accent-violet);" aria-label="Recherche vocale au micro" title="Dicter ma situation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+              <path d="M5 10a7 7 0 0 0 14 0"></path>
+              <line x1="12" y1="17" x2="12" y2="22"></line>
+            </svg>
+          </button>
           <label for="plan-search-input" class="sr-only">Rechercher une situation par mots-clés</label>
           <input
             type="text"
             id="plan-search-input"
-            class="text-input"
-            placeholder="Ex. entretien, critique, erreur, actualité…"
+            class="compact-search-input"
+            placeholder="Dicter ou écrire (entretien, erreur, actu…)"
             autocomplete="off"
           >
-          <button type="submit" class="btn-send-arrow" aria-label="Rechercher">→</button>
+          <button type="submit" class="compact-send-btn" aria-label="Rechercher">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
         </form>
+        <span id="plan-mic-label" class="sr-only">Recherche vocale</span>
         <p id="plan-mic-feedback" class="mic-feedback" role="status" aria-live="polite"></p>
+
+        <!-- Filtres grandes familles -->
+        <div id="category-filters" class="filter-pills" role="group" aria-label="Filtrer par grande famille">
+          <button type="button" class="pill-btn is-active" data-cat="Tout">Tout</button>
+          <button type="button" class="pill-btn" data-cat="Travail &amp; enjeux">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            Travail
+          </button>
+          <button type="button" class="pill-btn" data-cat="Regard des autres">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path><circle cx="12" cy="12" r="2.8"></circle></svg>
+            Regard
+          </button>
+          <button type="button" class="pill-btn" data-cat="Droit à l'erreur">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg>
+            Erreur
+          </button>
+          <button type="button" class="pill-btn" data-cat="Actualité">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"></path></svg>
+            Actualité
+          </button>
+        </div>
       </div>
 
-      <!-- Filtres grandes familles avec pictogrammes vectoriels sobres -->
-      <div id="category-filters" class="filter-pills" role="group" aria-label="Filtrer par grande famille">
-        <button type="button" class="pill-btn is-active" data-cat="Tout">Tout</button>
-        <button type="button" class="pill-btn" data-cat="Travail &amp; enjeux">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-          Travail &amp; enjeux
-        </button>
-        <button type="button" class="pill-btn" data-cat="Regard des autres">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path><circle cx="12" cy="12" r="2.8"></circle></svg>
-          Regard des autres
-        </button>
-        <button type="button" class="pill-btn" data-cat="Droit à l'erreur">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg>
-          Droit à l'erreur
-        </button>
-        <button type="button" class="pill-btn" data-cat="Actualité">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"></path></svg>
-          Actualité
-        </button>
+      <!-- Tiroir repliable Mes défis Jour J -->
+      <div class="subpart-card">
+        <div class="subpart-row">
+          <button type="button" id="btn-toggle-saved-plans" class="subpart-trigger" aria-expanded="false" aria-controls="saved-plans-drawer">
+            <svg class="subpart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"></rect><line x1="8" y1="2" x2="8" y2="6"></line><line x1="16" y1="2" x2="16" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span class="subpart-titles">
+              <span id="saved-plans-title" class="subpart-name">Mes défis Jour J</span>
+              <span id="saved-plans-hint" class="subpart-hint">Appuyer pour voir ou gérer</span>
+            </span>
+          </button>
+          <div class="subpart-actions">
+            <button type="button" id="btn-picto-saved-plans" class="action-picto-btn" aria-expanded="false" aria-controls="saved-plans-drawer" aria-label="Afficher mes défis Jour J">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+        </div>
+        <div id="saved-plans-drawer" class="subpart-body" hidden>
+          <div id="saved-plans-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
       </div>
 
-      <!-- Liste des Fiches Élan -->
+      <!-- Liste compacte des Fiches Élan -->
       <div id="situation-list" class="situation-list" aria-live="polite"></div>
-
-      <!-- Mes défis suivis jusqu'au Jour J -->
-      <div class="card">
-        <h2 style="margin:0 0 12px;font-size:1.15rem;font-weight:800;color:#fbbf24;">Mes défis suivis jusqu'au Jour J</h2>
-        <div id="saved-plans-list" style="display:flex;flex-direction:column;gap:10px;"></div>
-      </div>
     </section>
 
     <!-- ================================================================
-         VUE 4 : FICHE ÉLAN
+         VUE 4 : FICHE ÉLAN — SOUS-PARTIES MASQUÉES + DOUBLE PICTO TEXTE / AUDIO
          ================================================================ -->
-    <section id="view-fiche" class="view" hidden aria-labelledby="fiche-title">
+    <section id="view-fiche" class="view" hidden aria-labelledby="fiche-title" style="gap:10px;padding-top:10px;">
       <div class="view-topbar">
         <button type="button" id="btn-fiche-back" class="btn btn-sm">← Fiches</button>
         <span id="fiche-cat-badge" class="situation-cat" style="text-align:center;"></span>
         <button type="button" id="btn-fiche-home" class="btn btn-sm">Accueil</button>
       </div>
 
-      <h1 id="fiche-title" class="view-title"></h1>
+      <h1 id="fiche-title" class="view-title" style="font-size:1.26rem;line-height:1.25;"></h1>
       <p id="fiche-context-actu" class="fiche-context-chip" hidden></p>
 
-      <!-- Sélecteur de ton : Recul & cinéma vs Essentiel & sobre -->
-      <div class="tone-segmented" role="group" aria-label="Choisir le ton de la fiche">
-        <button type="button" id="btn-tone-cinema" class="tone-btn is-active" data-tone="recul_cinema">Recul &amp; cinéma</button>
-        <button type="button" id="btn-tone-sobre" class="tone-btn" data-tone="essentiel_sobre">Essentiel &amp; sobre</button>
-      </div>
-
-      <!-- Lecteur audio + Sous-titre en direct -->
-      <div class="card fiche-player-card">
-        <button type="button" id="btn-fiche-play" class="btn btn-primary-amber btn-full">▶ Lire la fiche complète</button>
-        <div class="controls-grid-2">
-          <button type="button" id="btn-fiche-pause" class="btn btn-sm" disabled>⏸ Pause</button>
-          <button type="button" id="btn-fiche-stop" class="btn btn-sm" disabled>■ Arrêter</button>
+      <!-- Choix rapide selon l'environnement (Vocal vs Lecture) + Ton (Cinéma vs Sobre) -->
+      <div class="mode-bar-grid">
+        <div class="segmented-group" role="group" aria-label="Mode d'usage selon ton environnement">
+          <button type="button" id="btn-mode-audio" class="seg-btn is-active" data-consume="audio" title="Appuyer sur une ligne lance la voix sans ouvrir le texte">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
+            Vocal
+          </button>
+          <button type="button" id="btn-mode-lecture" class="seg-btn" data-consume="lecture" title="Appuyer sur une ligne déplie le texte en silence">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"></path><line x1="8" y1="8" x2="16" y2="8"></line></svg>
+            Lecture
+          </button>
         </div>
 
-        <div class="live-caption-box" role="status" aria-live="polite">
-          <div class="live-caption-header">
-            <span>Sous-titre en direct</span>
-            <span id="fiche-progress-badge">Prêt à l'écoute</span>
-          </div>
-          <p id="fiche-live-caption" class="live-caption-text">
-            Appuie sur « Lire la fiche complète » pour lancer le coaching vocal avec pauses apaisantes.
-          </p>
+        <div class="segmented-group" role="group" aria-label="Ton de la fiche">
+          <button type="button" id="btn-tone-cinema" class="seg-btn is-active" data-tone="recul_cinema">Cinéma</button>
+          <button type="button" id="btn-tone-sobre" class="seg-btn" data-tone="essentiel_sobre">Sobre</button>
         </div>
       </div>
 
-      <!-- 6 blocs structurés -->
-      <article class="fiche-section" data-section="validation">
-        <div class="fiche-section-head">
-          <span class="fiche-section-label">1. Validation émotionnelle</span>
-          <button type="button" class="btn-play-section" data-play-section="validation">Écouter</button>
-        </div>
-        <p id="fiche-validation" class="fiche-section-text"></p>
-      </article>
+      <!-- Barre compacte d'écoute globale (n'ouvre pas les textes) -->
+      <div class="fiche-player-bar">
+        <button type="button" id="btn-fiche-play" class="btn btn-primary-amber">▶ Tout écouter</button>
+        <button type="button" id="btn-fiche-pause" class="btn-square-ctrl" disabled aria-label="Mettre en pause" title="Pause / Reprendre">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+        </button>
+        <button type="button" id="btn-fiche-stop" class="btn-square-ctrl" disabled aria-label="Arrêter la lecture" title="Arrêter">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>
+        </button>
+      </div>
 
-      <article class="fiche-section fiche-section-quote" data-section="citation">
-        <div class="fiche-section-head">
-          <span class="fiche-section-label">2. Citation vérifiée</span>
-          <button type="button" class="btn-play-section" data-play-section="citation">Écouter</button>
+      <!-- Bandeau sous-titre compact (visible uniquement pendant la lecture ou secours visuel) -->
+      <div id="fiche-caption-wrap" class="live-caption-compact" hidden role="status" aria-live="polite">
+        <div class="live-caption-header">
+          <span>En cours</span>
+          <span id="fiche-progress-badge">Prêt</span>
         </div>
-        <blockquote id="fiche-citation" class="fiche-quote-text"></blockquote>
-        <p id="fiche-auteur" class="fiche-quote-author"></p>
-      </article>
+        <p id="fiche-live-caption" class="live-caption-text"></p>
+      </div>
 
-      <article id="fiche-recul-wrap" class="fiche-section" data-section="recul_culturel">
-        <div class="fiche-section-head">
-          <span class="fiche-section-label">3. Recul culturel — Cinéma &amp; musique</span>
-          <button type="button" class="btn-play-section" data-play-section="recul_culturel">Écouter</button>
-        </div>
-        <p id="fiche-recul" class="fiche-section-text"></p>
-      </article>
+      <!-- Sous-parties repliées par défaut : chaque carte dispose du picto Texte (📖) et du picto Audio (🔊) -->
+      <div class="subpart-list">
 
-      <article class="fiche-section" data-section="coaching">
-        <div class="fiche-section-head">
-          <span id="fiche-coaching-label" class="fiche-section-label">4. Coaching d'estime de soi</span>
-          <button type="button" class="btn-play-section" data-play-section="coaching">Écouter</button>
-        </div>
-        <p id="fiche-coaching" class="fiche-section-text"></p>
-      </article>
-
-      <article class="fiche-section fiche-section-impulsion" data-section="question_impulsion">
-        <div class="fiche-section-head">
-          <span id="fiche-impulsion-label" class="fiche-section-label">5. Question d'impulsion hors écran</span>
-          <button type="button" class="btn-play-section" data-play-section="question_impulsion">Écouter</button>
-        </div>
-        <p id="fiche-impulsion" class="fiche-section-text" style="font-weight:700;"></p>
-      </article>
-
-      <article class="fiche-section" data-section="cloture_autonomie">
-        <div class="fiche-section-head">
-          <span id="fiche-cloture-label" class="fiche-section-label">6. Cadre d'autonomie</span>
-        </div>
-        <p id="fiche-cloture" class="fiche-section-text" style="font-size:1rem;color:#e2e8f0;"></p>
-      </article>
-
-      <!-- Planifier mon Jour J -->
-      <div class="card">
-        <h2 style="margin:0 0 12px;font-size:1.15rem;font-weight:800;color:#ffffff;">Planifier mon Jour J</h2>
-        <form id="dday-form" class="plan-form">
-          <div>
-            <label for="dday-date" class="field-label">Date de ton échéance (enregistrée uniquement sur ton appareil)</label>
-            <input type="date" id="dday-date" class="text-input" style="width:100%;" required>
+        <!-- 1. Mon ressenti (Validation émotionnelle) -->
+        <article class="subpart-card" data-section="validation">
+          <div class="subpart-row">
+            <button type="button" class="subpart-trigger" data-row-trigger="validation">
+              <svg class="subpart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M19.5 12.57 12 20l-7.5-7.43a5 5 0 0 1 7.5-6.57 5 5 0 0 1 7.5 6.57Z"></path></svg>
+              <span class="subpart-titles">
+                <span class="subpart-name">Mon ressenti</span>
+                <span class="subpart-hint">Légitimer l'émotion</span>
+              </span>
+            </button>
+            <div class="subpart-actions">
+              <button type="button" class="action-picto-btn" data-toggle-text="validation" aria-expanded="false" aria-controls="body-validation" aria-label="Lire Mon ressenti" title="Ouvrir le texte">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"></path><line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+              </button>
+              <button type="button" class="action-picto-btn" data-play-section="validation" aria-label="Écouter Mon ressenti" title="Écouter sans ouvrir le texte">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
+              </button>
+            </div>
           </div>
-          <div>
-            <label for="dday-note" class="field-label">Libellé court de ton défi (optionnel)</label>
-            <input type="text" id="dday-note" class="text-input" style="width:100%;" placeholder="Ex. Entretien mardi matin">
+          <div id="body-validation" class="subpart-body" hidden>
+            <p id="fiche-validation" class="fiche-section-text"></p>
           </div>
-          <button type="submit" class="btn btn-outline-amber btn-full">Enregistrer mon Jour J</button>
-          <p id="dday-save-feedback" class="mic-feedback" role="status" aria-live="polite"></p>
-        </form>
+        </article>
+
+        <!-- 2. La citation -->
+        <article class="subpart-card subpart-card-accent" data-section="citation">
+          <div class="subpart-row">
+            <button type="button" class="subpart-trigger" data-row-trigger="citation">
+              <svg class="subpart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M10 11H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4v8a4 4 0 0 1-4 4"></path><path d="M20 11h-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4v8a4 4 0 0 1-4 4"></path></svg>
+              <span class="subpart-titles">
+                <span class="subpart-name">La citation</span>
+                <span id="hint-citation-author" class="subpart-hint">Pensée vérifiée</span>
+              </span>
+            </button>
+            <div class="subpart-actions">
+              <button type="button" class="action-picto-btn" data-toggle-text="citation" aria-expanded="false" aria-controls="body-citation" aria-label="Lire La citation" title="Ouvrir le texte">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"></path><line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+              </button>
+              <button type="button" class="action-picto-btn" data-play-section="citation" aria-label="Écouter La citation" title="Écouter sans ouvrir le texte">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div id="body-citation" class="subpart-body" hidden>
+            <blockquote id="fiche-citation" class="fiche-quote-text"></blockquote>
+            <p id="fiche-auteur" class="fiche-quote-author"></p>
+          </div>
+        </article>
+
+        <!-- 3. Recul cinéma & musique (masqué si ton Sobre) -->
+        <article id="fiche-recul-wrap" class="subpart-card" data-section="recul_culturel">
+          <div class="subpart-row">
+            <button type="button" class="subpart-trigger" data-row-trigger="recul_culturel">
+              <svg class="subpart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><line x1="7" y1="5" x2="7" y2="19"></line><line x1="17" y1="5" x2="17" y2="19"></line><line x1="3" y1="12" x2="21" y2="12"></line></svg>
+              <span class="subpart-titles">
+                <span class="subpart-name">Recul cinéma</span>
+                <span class="subpart-hint">Alléger la pression</span>
+              </span>
+            </button>
+            <div class="subpart-actions">
+              <button type="button" class="action-picto-btn" data-toggle-text="recul_culturel" aria-expanded="false" aria-controls="body-recul_culturel" aria-label="Lire Recul cinéma" title="Ouvrir le texte">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"></path><line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+              </button>
+              <button type="button" class="action-picto-btn" data-play-section="recul_culturel" aria-label="Écouter Recul cinéma" title="Écouter sans ouvrir le texte">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div id="body-recul_culturel" class="subpart-body" hidden>
+            <p id="fiche-recul" class="fiche-section-text"></p>
+          </div>
+        </article>
+
+        <!-- 4. Mon coach (Coaching d'estime de soi) -->
+        <article class="subpart-card" data-section="coaching">
+          <div class="subpart-row">
+            <button type="button" class="subpart-trigger" data-row-trigger="coaching">
+              <svg class="subpart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"></polygon></svg>
+              <span class="subpart-titles">
+                <span class="subpart-name">Mon coach</span>
+                <span class="subpart-hint">Réancrage estime de soi</span>
+              </span>
+            </button>
+            <div class="subpart-actions">
+              <button type="button" class="action-picto-btn" data-toggle-text="coaching" aria-expanded="false" aria-controls="body-coaching" aria-label="Lire Mon coach" title="Ouvrir le texte">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"></path><line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+              </button>
+              <button type="button" class="action-picto-btn" data-play-section="coaching" aria-label="Écouter Mon coach" title="Écouter sans ouvrir le texte">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div id="body-coaching" class="subpart-body" hidden>
+            <p id="fiche-coaching" class="fiche-section-text"></p>
+          </div>
+        </article>
+
+        <!-- 5. Mon ouverture (Question d'impulsion hors écran) -->
+        <article class="subpart-card subpart-card-accent" data-section="question_impulsion">
+          <div class="subpart-row">
+            <button type="button" class="subpart-trigger" data-row-trigger="question_impulsion">
+              <svg class="subpart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+              <span class="subpart-titles">
+                <span class="subpart-name">Mon ouverture</span>
+                <span class="subpart-hint">Question d'action hors écran</span>
+              </span>
+            </button>
+            <div class="subpart-actions">
+              <button type="button" class="action-picto-btn" data-toggle-text="question_impulsion" aria-expanded="false" aria-controls="body-question_impulsion" aria-label="Lire Mon ouverture" title="Ouvrir le texte">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"></path><line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+              </button>
+              <button type="button" class="action-picto-btn" data-play-section="question_impulsion" aria-label="Écouter Mon ouverture" title="Écouter sans ouvrir le texte">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div id="body-question_impulsion" class="subpart-body" hidden>
+            <p id="fiche-impulsion" class="fiche-section-text" style="font-weight:700;"></p>
+          </div>
+        </article>
+
+        <!-- 6. Ma planification (Suivi Jour J — replié par défaut) -->
+        <article class="subpart-card" data-section="planification_dday">
+          <div class="subpart-row">
+            <button type="button" class="subpart-trigger" data-toggle-text="planification_dday" aria-expanded="false" aria-controls="body-planification_dday">
+              <svg class="subpart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"></rect><line x1="8" y1="2" x2="8" y2="6"></line><line x1="16" y1="2" x2="16" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <span class="subpart-titles">
+                <span class="subpart-name">Ma planification</span>
+                <span class="subpart-hint">Programmer mon Jour J</span>
+              </span>
+            </button>
+            <div class="subpart-actions">
+              <button type="button" class="action-picto-btn" data-toggle-text="planification_dday" aria-expanded="false" aria-controls="body-planification_dday" aria-label="Ouvrir Ma planification Jour J" title="Ouvrir le calendrier Jour J">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </div>
+          </div>
+          <div id="body-planification_dday" class="subpart-body" hidden>
+            <form id="dday-form" class="plan-form">
+              <div>
+                <label for="dday-date" class="field-label">Date de ton échéance (enregistrée en local uniquement)</label>
+                <input type="date" id="dday-date" class="text-input" style="width:100%;" required>
+              </div>
+              <div>
+                <label for="dday-note" class="field-label">Libellé court de ton défi (optionnel)</label>
+                <input type="text" id="dday-note" class="text-input" style="width:100%;" placeholder="Ex. Entretien mardi matin">
+              </div>
+              <button type="submit" class="btn btn-outline-amber btn-full btn-sm">Enregistrer mon Jour J</button>
+              <p id="dday-save-feedback" class="mic-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </article>
+
+        <!-- 7. Cadre d'autonomie (replié par défaut, lu automatiquement en clôture) -->
+        <article class="subpart-card subpart-card-subtle" data-section="cloture_autonomie">
+          <div class="subpart-row" style="min-height:48px;">
+            <button type="button" class="subpart-trigger" data-row-trigger="cloture_autonomie">
+              <svg class="subpart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="10" x2="12" y2="16"></line><circle cx="12" cy="7.2" r="0.8" fill="currentColor"></circle></svg>
+              <span class="subpart-titles">
+                <span class="subpart-name" style="font-size:0.9rem;color:#cbd5e1;">Cadre d'autonomie</span>
+              </span>
+            </button>
+            <div class="subpart-actions">
+              <button type="button" class="action-picto-btn" style="width:40px;height:40px;" data-toggle-text="cloture_autonomie" aria-expanded="false" aria-controls="body-cloture_autonomie" aria-label="Lire le cadre d'autonomie" title="Ouvrir le texte">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"></path><line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+              </button>
+              <button type="button" class="action-picto-btn" style="width:40px;height:40px;" data-play-section="cloture_autonomie" aria-label="Écouter le cadre d'autonomie" title="Écouter sans ouvrir le texte">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div id="body-cloture_autonomie" class="subpart-body" hidden>
+            <p id="fiche-cloture" class="fiche-section-text" style="font-size:0.96rem;color:#e2e8f0;"></p>
+          </div>
+        </article>
+
       </div>
     </section>
 

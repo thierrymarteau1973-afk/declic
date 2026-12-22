@@ -17,6 +17,7 @@ export const DEFAULT_SETTINGS = {
   rateUrgence: 0.84, // Plage recommandée : 0.82 à 0.85
   ratePlanification: 0.94, // Plage recommandée : 0.92 à 0.95
   tonePreference: 'recul_cinema', // 'recul_cinema' | 'essentiel_sobre'
+  consumeMode: 'audio', // 'audio' | 'lecture' (choix rapide selon environnement)
   aiApiKey: '',
   aiVoiceName: 'Aoede'
 };
@@ -45,7 +46,8 @@ export function loadSettings(customStorage = null) {
       ...parsed,
       rateUrgence: clampRate(parsed.rateUrgence, 0.72, 0.98, DEFAULT_SETTINGS.rateUrgence),
       ratePlanification: clampRate(parsed.ratePlanification, 0.78, 1.12, DEFAULT_SETTINGS.ratePlanification),
-      tonePreference: parsed.tonePreference === 'essentiel_sobre' ? 'essentiel_sobre' : 'recul_cinema'
+      tonePreference: parsed.tonePreference === 'essentiel_sobre' ? 'essentiel_sobre' : 'recul_cinema',
+      consumeMode: parsed.consumeMode === 'lecture' ? 'lecture' : 'audio'
     };
   } catch {
     return { ...DEFAULT_SETTINGS };
@@ -54,9 +56,11 @@ export function loadSettings(customStorage = null) {
 
 export function saveSettings(patch, customStorage = null) {
   const current = loadSettings(customStorage);
+  const rawConsume = patch.consumeMode ?? current.consumeMode;
   const next = {
     ...current,
     ...patch,
+    consumeMode: rawConsume === 'lecture' ? 'lecture' : 'audio',
     rateUrgence: clampRate(
       patch.rateUrgence ?? current.rateUrgence,
       0.72,

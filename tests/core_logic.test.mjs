@@ -126,11 +126,20 @@ test('Storage : débits par mode (Urgence 0.84 / Planification 0.94) et suivi Jo
   const initial = loadSettings(store);
   assert.equal(initial.rateUrgence, 0.84);
   assert.equal(initial.ratePlanification, 0.94);
+  assert.equal(initial.consumeMode, 'audio');
 
-  const updated = saveSettings({ rateUrgence: 0.82, ratePlanification: 0.95, tonePreference: 'essentiel_sobre' }, store);
+  const updated = saveSettings(
+    { rateUrgence: 0.82, ratePlanification: 0.95, tonePreference: 'essentiel_sobre', consumeMode: 'lecture' },
+    store
+  );
   assert.equal(updated.rateUrgence, 0.82);
   assert.equal(updated.ratePlanification, 0.95);
   assert.equal(updated.tonePreference, 'essentiel_sobre');
+  assert.equal(updated.consumeMode, 'lecture');
+  assert.equal(loadSettings(store).consumeMode, 'lecture');
+
+  const sanitized = saveSettings({ consumeMode: 'invalid' }, store);
+  assert.equal(sanitized.consumeMode, 'audio');
 
   const { plan } = savePlan({ ficheId: 'travail-entretien-oral', titre: 'Entretien lundi', dateIso: '2026-12-22' }, store);
   assert.equal(loadPlans(store).length, 1);
