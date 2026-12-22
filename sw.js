@@ -6,8 +6,8 @@
  * - Images & icônes statiques : Cache First avec rafraîchissement discret.
  */
 
-const CACHE_NAME = 'declic-pwa-v4';
-const ASSET_VERSION = '4';
+const CACHE_NAME = 'declic-pwa-v5';
+const ASSET_VERSION = '5';
 
 const APP_SHELL_ASSETS = [
   './',

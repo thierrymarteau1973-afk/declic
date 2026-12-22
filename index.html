@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <title>DÉCLIC — Estime de soi • Audio & Coaching</title>
-  <link rel="stylesheet" href="./css/styles.css?v=4">
+  <link rel="stylesheet" href="./css/styles.css?v=5">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Aller au contenu principal</a>
@@ -760,6 +760,73 @@
     </div>
   </div>
 
-  <script type="module" src="./js/app.js?v=4"></script>
+  <!-- ================================================================
+       MODALE PARTAGE (WhatsApp, Réseaux sociaux, SMS, E-mail, Copie)
+       ================================================================ -->
+  <div id="share-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="share-modal-title" class="modal-title">Partager DÉCLIC</h2>
+        <button type="button" id="btn-close-share" class="btn btn-sm" aria-label="Fermer la fenêtre de partage">Fermer ✕</button>
+      </div>
+
+      <p class="share-intro">
+        Fais découvrir DÉCLIC à un proche : application gratuite, sombre et guidée à la voix pour apaiser le stress et renforcer son estime de soi.
+      </p>
+
+      <div class="share-grid" role="group" aria-label="Choisir un canal de partage">
+        <a id="share-link-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="share-option-btn share-whatsapp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5Z"></path><path d="M9.5 9.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c.5.9 1.2 1.6 2.1 2.1l.6-.5c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.6.3-1.7.4-3.3-.3-1.8-.8-3.3-2.3-4.1-4.1-.7-1.6-.6-2.7-.3-3.3Z"></path></svg>
+          <span>WhatsApp</span>
+        </a>
+
+        <a id="share-link-sms" href="#" class="share-option-btn share-sms">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="13" y2="13"></line></svg>
+          <span>SMS</span>
+        </a>
+
+        <a id="share-link-facebook" href="#" target="_blank" rel="noopener noreferrer" class="share-option-btn share-facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"></path></svg>
+          <span>Facebook</span>
+        </a>
+
+        <a id="share-link-linkedin" href="#" target="_blank" rel="noopener noreferrer" class="share-option-btn share-linkedin">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a id="share-link-x" href="#" target="_blank" rel="noopener noreferrer" class="share-option-btn share-x">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"></path><path d="M20 4 4 20"></path></svg>
+          <span>X (Twitter)</span>
+        </a>
+
+        <a id="share-link-telegram" href="#" target="_blank" rel="noopener noreferrer" class="share-option-btn share-telegram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7Z"></path></svg>
+          <span>Telegram</span>
+        </a>
+
+        <a id="share-link-email" href="#" class="share-option-btn share-email">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><polyline points="3 7 12 13 21 7"></polyline></svg>
+          <span>E-mail</span>
+        </a>
+
+        <button type="button" id="btn-share-copy" class="share-option-btn share-copy">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span id="share-copy-label">Copier le lien</span>
+        </button>
+      </div>
+
+      <div class="share-url-row">
+        <label for="share-url-input" class="sr-only">Lien direct de l'application DÉCLIC</label>
+        <input type="text" id="share-url-input" class="share-url-input" readonly value="https://thierrymarteau1973-afk.github.io/declic/">
+      </div>
+
+      <button type="button" id="btn-native-share" class="btn btn-outline-amber btn-full btn-sm" hidden>
+        Autres applications de cet appareil…
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js?v=5"></script>
 </body>
 </html>

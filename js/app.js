@@ -13,15 +13,15 @@ import {
   AUTONOMY_CLOSING_PHRASE,
   buildFicheSpeechSegments,
   stripPauseMarkersForDisplay
-} from './voice.js?v=4';
-import { speechInput } from './speech-input.js?v=4';
-import { analyzeCrisisRisk, prioritizeCrisisNumbers } from './crisis-detector.js?v=4';
-import { matchFiches, findBestFiche } from './matcher.js?v=4';
+} from './voice.js?v=5';
+import { speechInput } from './speech-input.js?v=5';
+import { analyzeCrisisRisk, prioritizeCrisisNumbers } from './crisis-detector.js?v=5';
+import { matchFiches, findBestFiche } from './matcher.js?v=5';
 import {
   CardiacCoherenceTimer,
   URGENCE_SCRIPTS,
   DEFAULT_MIN_CYCLES
-} from './breathing.js?v=4';
+} from './breathing.js?v=5';
 import {
   loadSettings,
   saveSettings,
@@ -29,9 +29,12 @@ import {
   savePlan,
   deletePlan,
   getPlanCountdown
-} from './storage.js?v=4';
+} from './storage.js?v=5';
 
 const CANONICAL_SHARE_URL = 'https://thierrymarteau1973-afk.github.io/declic/';
+const SHARE_TITLE = 'DÉCLIC — Estime de soi • Audio & Coaching';
+const SHARE_MESSAGE =
+  "Découvre DÉCLIC : une application gratuite, sombre et guidée à la voix pour apaiser le stress et renforcer son estime de soi.";
 
 const PAUSE_SVG =
   '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>';
@@ -72,7 +75,7 @@ let toastTimer = null;
 const $ = (id) => document.getElementById(id);
 
 /* ==========================================================================
-   Toast discret & Partage de l'application (Web Share API + Repli copie)
+   Toast discret & Modale de partage (WhatsApp, Réseaux sociaux, SMS, Copie)
    ========================================================================== */
 function showToast(message, durationMs = 3200) {
   const el = $('app-toast');
@@ -93,50 +96,109 @@ function getShareUrl() {
   return CANONICAL_SHARE_URL;
 }
 
-async function shareApp() {
+function populateShareLinks() {
   const url = getShareUrl();
-  const payload = {
-    title: 'DÉCLIC — Estime de soi • Audio & Coaching',
-    text: "Découvre DÉCLIC : une application gratuite, sombre et guidée à la voix pour apaiser le stress et renforcer son estime de soi.",
-    url
+  const fullText = `${SHARE_MESSAGE} ${url}`;
+  const encUrl = encodeURIComponent(url);
+  const encMsg = encodeURIComponent(SHARE_MESSAGE);
+  const encFull = encodeURIComponent(fullText);
+  const encTitle = encodeURIComponent(SHARE_TITLE);
+
+  const map = {
+    'share-link-whatsapp': `https://wa.me/?text=${encFull}`,
+    'share-link-sms': `sms:?&body=${encFull}`,
+    'share-link-facebook': `https://www.facebook.com/sharer/sharer.php?u=${encUrl}`,
+    'share-link-linkedin': `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`,
+    'share-link-x': `https://twitter.com/intent/tweet?text=${encMsg}&url=${encUrl}`,
+    'share-link-telegram': `https://t.me/share/url?url=${encUrl}&text=${encMsg}`,
+    'share-link-email': `mailto:?subject=${encTitle}&body=${encodeURIComponent(`${SHARE_MESSAGE}\n\n${url}`)}`
   };
 
-  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-    try {
-      await navigator.share(payload);
-      showToast('Merci pour le partage de DÉCLIC.');
-      return;
-    } catch (err) {
-      if (err && err.name === 'AbortError') return;
-    }
-  }
+  Object.entries(map).forEach(([id, href]) => {
+    const el = $(id);
+    if (el) el.setAttribute('href', href);
+  });
 
-  // Repli propre : copie dans le presse-papiers
+  if ($('share-url-input')) $('share-url-input').value = url;
+
+  const nativeBtn = $('btn-native-share');
+  if (nativeBtn) {
+    nativeBtn.hidden = !(typeof navigator !== 'undefined' && typeof navigator.share === 'function');
+  }
+}
+
+function openShareModal() {
+  populateShareLinks();
+  const copyBtn = $('btn-share-copy');
+  if (copyBtn) copyBtn.classList.remove('is-copied');
+  if ($('share-copy-label')) $('share-copy-label').textContent = 'Copier le lien';
+  const modal = $('share-modal');
+  if (!modal) return;
+  modal.hidden = false;
+  $('btn-close-share')?.focus();
+}
+
+function closeShareModal() {
+  const modal = $('share-modal');
+  if (modal) modal.hidden = true;
+}
+
+async function copyShareLink() {
+  const url = getShareUrl();
+  let copied = false;
+
   if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
     try {
       await navigator.clipboard.writeText(url);
-      showToast('Lien de DÉCLIC copié, prêt à partager.');
-      return;
+      copied = true;
     } catch {
-      // Poursuit sur le repli manuel
+      copied = false;
     }
   }
 
-  // Ultime repli sans dépendance
-  try {
-    const tmp = document.createElement('textarea');
-    tmp.value = url;
-    tmp.setAttribute('readonly', '');
-    tmp.style.position = 'fixed';
-    tmp.style.opacity = '0';
-    document.body.appendChild(tmp);
-    tmp.select();
-    document.execCommand('copy');
-    document.body.removeChild(tmp);
-    showToast('Lien de DÉCLIC copié, prêt à partager.');
-  } catch {
-    showToast(`Lien à partager : ${url}`, 5000);
+  if (!copied) {
+    try {
+      const input = $('share-url-input');
+      if (input) {
+        input.focus();
+        input.select();
+        input.setSelectionRange(0, url.length);
+        copied = document.execCommand('copy');
+      }
+    } catch {
+      copied = false;
+    }
   }
+
+  if (copied) {
+    $('btn-share-copy')?.classList.add('is-copied');
+    if ($('share-copy-label')) $('share-copy-label').textContent = 'Lien copié ✓';
+    showToast('Lien de DÉCLIC copié, prêt à partager.');
+  } else {
+    $('share-url-input')?.select();
+    showToast('Lien sélectionné : appuie sur Copier.');
+  }
+}
+
+async function triggerNativeShare() {
+  if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') return;
+  const url = getShareUrl();
+  try {
+    await navigator.share({
+      title: SHARE_TITLE,
+      text: SHARE_MESSAGE,
+      url
+    });
+    closeShareModal();
+    showToast('Merci pour le partage de DÉCLIC.');
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    showToast('Utilise un bouton de partage ci-dessus ou Copier le lien.');
+  }
+}
+
+function shareApp() {
+  openShareModal();
 }
 
 /* ==========================================================================
@@ -1036,6 +1098,14 @@ function bindEvents() {
   $('btn-brand-home').addEventListener('click', () => showView('home'));
   $('btn-header-share').addEventListener('click', shareApp);
   $('btn-footer-share').addEventListener('click', shareApp);
+  $('btn-close-share')?.addEventListener('click', closeShareModal);
+  $('share-modal')?.addEventListener('click', (e) => {
+    if (e.target === $('share-modal')) closeShareModal();
+  });
+  $('btn-share-copy')?.addEventListener('click', copyShareLink);
+  $('btn-native-share')?.addEventListener('click', triggerNativeShare);
+  $('share-url-input')?.addEventListener('click', (e) => e.target.select());
+
   $('btn-open-voice').addEventListener('click', openVoiceModal);
   $('btn-home-voice-settings').addEventListener('click', openVoiceModal);
   $('btn-close-voice').addEventListener('click', closeVoiceModal);
@@ -1043,7 +1113,10 @@ function bindEvents() {
     if (e.target === $('voice-modal')) closeVoiceModal();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !$('voice-modal').hidden) closeVoiceModal();
+    if (e.key === 'Escape') {
+      if (!$('voice-modal').hidden) closeVoiceModal();
+      if ($('share-modal') && !$('share-modal').hidden) closeShareModal();
+    }
   });
 
   // 4 boutons carrés de l'Accueil + secours texte

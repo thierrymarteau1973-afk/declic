@@ -571,17 +571,18 @@ button {
 .toast-banner {
   position: fixed;
   left: 50%;
-  bottom: 18px;
+  top: 72px;
   transform: translateX(-50%);
   z-index: 400;
   max-width: calc(100vw - 32px);
-  padding: 12px 18px;
+  padding: 10px 16px;
   border-radius: 14px;
   background: #142235;
   border: 2px solid var(--accent-emerald);
   color: #ffffff;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 700;
+  text-align: center;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
 }
 
@@ -1574,6 +1575,110 @@ input[type='range'] {
   height: 24px;
   accent-color: var(--accent-amber);
   flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Modale Partage (WhatsApp, Réseaux sociaux, SMS, E-mail, Copie lien)
+   ========================================================================== */
+.share-intro {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.share-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.share-option-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-interactive);
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: left;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.share-option-btn:hover {
+  background: var(--bg-hover);
+  border-color: #ffffff;
+}
+
+.share-option-btn:active {
+  transform: translateY(1px);
+}
+
+.share-option-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.share-option-btn.share-whatsapp {
+  border-color: #25d366;
+}
+
+.share-option-btn.share-whatsapp svg {
+  color: #4ade80;
+}
+
+.share-option-btn.share-facebook svg {
+  color: #60a5fa;
+}
+
+.share-option-btn.share-linkedin svg {
+  color: #38bdf8;
+}
+
+.share-option-btn.share-telegram svg {
+  color: #38bdf8;
+}
+
+.share-option-btn.share-sms svg,
+.share-option-btn.share-email svg {
+  color: #fbbf24;
+}
+
+.share-option-btn.share-copy.is-copied {
+  background: #142a22;
+  border-color: var(--accent-emerald);
+  color: #a7f3d0;
+}
+
+.share-url-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  border-radius: 12px;
+  background: var(--bg-canvas);
+  border: 1.5px solid var(--border-card);
+}
+
+.share-url-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.share-url-input:focus {
+  outline: none;
+  color: #ffffff;
 }
 
 @media (prefers-reduced-motion: reduce) {
